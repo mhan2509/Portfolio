@@ -1,0 +1,2505 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital portfolio — Nguyễn Ngọc Bảo Hân | VNU-SIS</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            choco: '#3D251E',
+            chocoSoft: '#5A3A30',
+            butter: '#FBF4DC',
+            butterDeep: '#F5E4AE',
+            creamBg: '#FCF9F2',
+            skyCookie: '#CBE2F6',
+            skyNote: '#EBF4FC',
+            pinkFrost: '#FCEAE8',
+            mintCream: '#E8F4EC',
+            lavenderSugar: '#F1ECFA',
+            biscuitTan: '#F7EAD7',
+            ink: '#241714',
+            muted: '#5C4B45',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; font-size: 16.5px; }
+    body {
+      background-color: #FCF9F2;
+      color: #241714;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-editorial { font-family: 'Playfair Display', Georgia, serif; font-variant-numeric: lining-nums tabular-nums; }
+
+    /* Warm Brown Striped Bakery Background */
+    .brown-stripe-bg {
+      background-color: #FAF2E1;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #FAF2E1 0px,
+        #FAF2E1 28px,
+        #EDE0C8 28px,
+        #EDE0C8 56px
+      );
+    }
+
+    /* Soft Faded Brown Polka Dots for "Đôi nét về em" (subtle so text stays crisp) */
+    .cream-choco-dots-soft {
+      background-color: #FCF7EC;
+      background-image:
+        radial-gradient(rgba(106, 72, 52, 0.14) 8.5px, transparent 9px),
+        radial-gradient(rgba(106, 72, 52, 0.14) 8.5px, transparent 9px);
+      background-size: 52px 52px;
+      background-position: 0 0, 26px 26px;
+    }
+
+    /* Chocolate Star-Patterned Scrapbook Frame matching user reference */
+    .star-choco-frame {
+      background-color: #432B1D;
+      background-image: url("data:image/svg+xml,%3Csvg width='58' height='58' viewBox='0 0 58 58' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M14 4l2.4 5.2 5.6.8-4 4 .9 5.6-4.9-2.6-4.9 2.6.9-5.6-4-4 5.6-.8z' fill='%23F4E7C8' fill-opacity='0.94' transform='rotate(-14 14 12)'/%3E%3Cpath d='M44 10l2.1 4.4 4.8.7-3.5 3.4.8 4.8-4.2-2.2-4.2 2.2.8-4.8-3.5-3.4 4.8-.7z' fill='%23F4E7C8' fill-opacity='0.90' transform='rotate(18 44 17)'/%3E%3Cpath d='M29 33l2.3 4.8 5.3.8-3.8 3.7.9 5.3-4.7-2.5-4.7 2.5.9-5.3-3.8-3.7 5.3-.8z' fill='%23F4E7C8' fill-opacity='0.92' transform='rotate(8 29 40)'/%3E%3C/svg%3E");
+    }
+
+    /* Scalloped Chocolate Awning */
+    .choco-scallop {
+      height: 26px;
+      background-image: radial-gradient(circle at 18px 0px, #3D251E 18px, transparent 18.5px);
+      background-size: 36px 26px;
+      background-repeat: repeat-x;
+    }
+    .choco-scallop-lg {
+      height: 38px;
+      background-image: radial-gradient(circle at 28px 0px, #3D251E 28px, transparent 28.8px);
+      background-size: 56px 38px;
+      background-repeat: repeat-x;
+    }
+
+    /* Marquee Ticker */
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerMove 28s linear infinite;
+    }
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    .card-lift {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -12px rgba(61, 37, 30, 0.18);
+    }
+    /* Circular Cookie-Backed Note Card (Artisan Real Cookie Rim + Soft Frosted Center) */
+    .cookie-note-circle {
+      box-shadow: 0 14px 30px -12px rgba(61, 37, 30, 0.26), inset 0 0 0 6px rgba(255, 255, 255, 0.78);
+    }
+    .cookie-scrim {
+      background: radial-gradient(circle, rgba(252, 249, 242, 0.90) 36%, rgba(252, 249, 242, 0.65) 58%, rgba(252, 249, 242, 0.08) 82%);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .nav-pill {
+      transition: all 0.2s ease;
+    }
+    .nav-pill.active {
+      background-color: #3D251E;
+      color: #FBF4DC;
+    }
+    .evidence-img {
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+    .evidence-img:hover {
+      transform: scale(1.015);
+    }
+    .stamp-circle {
+      border: 2px solid #3D251E;
+      box-shadow: inset 0 0 0 4px #FCF9F2, inset 0 0 0 5.5px #D6C7B2;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col brown-stripe-bg">
+
+  <!-- Top Navbar with VNU-SIS Logo -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-choco/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-center gap-3 sm:gap-5">
+      <!-- Brand + VNU Logo (nhấn vào Digital portfolio để về trang mở đầu) -->
+      <button type="button" data-nav="welcome" onclick="navigateTo('welcome')" class="no-tap-sound shrink-0 flex items-center gap-2 text-left group focus:outline-none">
+        <img src="assets/images/vnu_sis_logo.png" alt="Logo VNU-SIS" class="h-8 sm:h-9 w-auto object-contain" />
+        <span class="h-4 w-px bg-choco/15"></span>
+        <span class="font-bold text-xs sm:text-sm tracking-wide text-choco group-hover:text-chocoSoft transition">Digital portfolio</span>
+      </button>
+
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <!-- Center Nav Links (khóa cho đến khi nhấn Lật mở Portfolio) -->
+        <nav id="nav-links-group" class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto pointer-events-none opacity-40 select-none transition-opacity duration-300" aria-label="Điều hướng chính">
+          <button type="button" data-nav="projects" onclick="navigateTo('projects')" class="nav-pill px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-muted hover:text-choco whitespace-nowrap">
+            Bài thực hành
+          </button>
+          <button type="button" data-nav="conclusion" onclick="navigateTo('conclusion')" class="nav-pill px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-muted hover:text-choco whitespace-nowrap">
+            Tổng kết
+          </button>
+          <button type="button" data-nav="thanks" onclick="navigateTo('thanks')" class="no-tap-sound nav-pill px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-muted hover:text-choco whitespace-nowrap">
+            Cảm ơn
+          </button>
+        </nav>
+
+        <!-- Quick 01..06 Number Links sát cạnh Cảm ơn -->
+        <div id="quick-project-links" class="hidden md:flex items-center gap-0.5 text-xs font-bold text-muted pointer-events-none opacity-40 select-none transition-opacity duration-300">
+        <button type="button" onclick="openProject(1)" class="w-7 h-7 rounded-full hover:bg-butter hover:text-choco transition">01</button>
+        <button type="button" onclick="openProject(2)" class="w-7 h-7 rounded-full hover:bg-butter hover:text-choco transition">02</button>
+        <button type="button" onclick="openProject(3)" class="w-7 h-7 rounded-full hover:bg-butter hover:text-choco transition">03</button>
+        <button type="button" onclick="openProject(4)" class="w-7 h-7 rounded-full hover:bg-butter hover:text-choco transition">04</button>
+        <button type="button" onclick="openProject(5)" class="w-7 h-7 rounded-full hover:bg-butter hover:text-choco transition">05</button>
+          <button type="button" onclick="openProject(6)" class="w-7 h-7 rounded-full hover:bg-butter hover:text-choco transition">06</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full">
+
+    <!-- ==================== VIEW 0: WELCOME GATE (MỞ ĐẦU) ==================== -->
+    <section id="view-welcome" class="min-h-[calc(100vh-8.5rem)] flex items-center justify-center px-4 sm:px-6 py-10 sm:py-14">
+      <div class="w-full max-w-lg rounded-[2rem] bg-white/95 border-2 border-choco/15 shadow-xl overflow-hidden">
+        <div class="bg-choco h-3.5 w-full"></div>
+        <div class="choco-scallop w-full"></div>
+
+        <div class="px-6 sm:px-10 pt-5 pb-9 text-center space-y-5">
+          <div class="space-y-2">
+            <p class="inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold italic text-chocoSoft">
+              <span>🍪</span>
+              <span>Chào mừng bạn đã ghé thăm</span>
+            </p>
+            <div class="text-[11px] sm:text-xs font-bold tracking-wider uppercase text-muted leading-snug">
+              <div>Đại học Quốc gia Hà Nội</div>
+              <div>Trường Đại học Khoa học Liên ngành và Nghệ thuật</div>
+            </div>
+          </div>
+
+          <div class="flex justify-center">
+            <div class="inline-flex items-center justify-center rounded-2xl bg-creamBg border border-choco/10 px-5 py-2.5 shadow-sm">
+              <img src="assets/images/vnu_sis_logo.png" alt="Logo VNU-SIS" class="h-10 sm:h-11 w-auto object-contain" />
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <h1 class="font-editorial text-4xl sm:text-5xl font-bold text-choco leading-tight">
+              Digital Portfolio
+            </h1>
+            <p class="font-editorial italic text-base sm:text-lg font-medium text-chocoSoft">
+              Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-creamBg border border-choco/15 p-4 sm:p-5 text-left space-y-2 text-xs sm:text-sm text-ink/90">
+            <p><strong class="text-choco">Sinh viên:</strong> Nguyễn Ngọc Bảo Hân - <strong class="text-choco">MSSV:</strong> <span class="whitespace-nowrap">25090550</span></p>
+            <p><strong class="text-choco">Đơn vị đào tạo:</strong> Trường Đại học Khoa học Liên ngành và Nghệ thuật - ĐHQGHN (VNU-SIS)</p>
+            <p><strong class="text-choco">Email liên hệ:</strong> <a href="mailto:25090550@vnu.edu.vn" class="font-semibold text-choco underline decoration-choco/30 hover:decoration-choco">25090550@vnu.edu.vn</a></p>
+          </div>
+
+          <div class="pt-1 space-y-2.5">
+            <button type="button" onclick="enterPortfolio()" class="no-tap-sound w-full inline-flex items-center justify-center gap-2 bg-choco text-butter text-sm sm:text-base font-bold px-6 py-3.5 rounded-full hover:bg-chocoSoft transition shadow-md">
+              <span>Lật mở Portfolio</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 1: ABOUT ME ==================== -->
+    <section id="view-about" class="hidden pb-16">
+
+      <!-- Chocolate Scalloped Hero Banner -->
+      <div class="bg-butter border-b border-choco/15 relative overflow-hidden">
+        <div class="bg-choco h-10 sm:h-12 w-full"></div>
+        <div class="choco-scallop-lg w-full"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-10 sm:pb-14 grid md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-6 space-y-5">
+            <p class="font-editorial italic text-base sm:text-lg font-bold tracking-wide text-chocoSoft">
+              Một hành trình học tập được soi chiếu qua một quán bánh ngọt
+            </p>
+            <h1 class="font-editorial text-5xl sm:text-6xl font-bold text-choco leading-[1.04] tracking-tight">
+              Digital<br />
+              <span class="italic font-medium">Portfolio</span>
+            </h1>
+            <p class="text-base text-ink/90 font-medium leading-relaxed max-w-lg">
+              Mỗi bài thực hành nhỏ là một chiếc bánh quy được em cẩn thận tạo nên từ sự ham học hỏi, cẩn thận và tinh thần biết kiểm chứng - đó là sự kết hợp hài hòa trong tư duy của một học sinh vừa yêu thích công nghệ và ẩm thực
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="button" onclick="navigateTo('projects')" class="inline-flex items-center gap-2 bg-choco text-butter text-sm font-semibold px-5 py-3 rounded-full hover:bg-chocoSoft transition shadow-sm">
+                <span>Khám phá 6 bài thực hành</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              <a href="#about-profile" class="inline-flex items-center gap-1.5 bg-white/90 text-choco text-sm font-semibold px-4 py-3 rounded-full border border-choco/15 hover:bg-white transition">
+                <span>Đôi nét về em</span>
+                <i data-lucide="arrow-down" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Star-Patterned Chocolate Frame with Cat Pins & Frame-Style Stars -->
+          <div class="md:col-span-6 flex justify-center md:justify-end relative py-6 px-4">
+            <div class="relative w-72 sm:w-80">
+
+              <!-- Top-Left Real Cutout Yellow Star Sticker (from reference image) -->
+              <div class="w-16 h-16 absolute -top-7 -left-6 z-20 transform -rotate-12 pointer-events-none drop-shadow-md">
+                <img src="assets/images/star_yellow_real.png" alt="Ngôi sao vàng trang trí" class="w-full h-full object-contain" />
+              </div>
+
+              <!-- Top-Right Old Plush Cat Pin Badge -->
+              <div class="absolute -top-6 -right-5 z-30 w-20 h-20 rounded-full bg-white p-1 border-2 border-choco/25 shadow-lg transform rotate-12 hover:rotate-0 transition-transform">
+                <img src="assets/images/cat_pin.png" alt="Ghim mèo bông đáng yêu" class="w-full h-full object-cover rounded-full" />
+              </div>
+
+              <!-- Star-Patterned Chocolate Frame + Cream Mat -->
+              <div class="star-choco-frame rounded-xl p-4 sm:p-5 shadow-xl border-2 border-[#2A1812] transform rotate-1 hover:rotate-0 transition-transform duration-300">
+                <div class="bg-[#F3E5C2] rounded-lg p-2.5 sm:p-3 border border-choco/20 shadow-inner">
+                  <div class="bg-white rounded overflow-hidden aspect-[4/4.3] border border-choco/10">
+                    <img src="assets/images/avatar_baohan.jpg" alt="Ảnh chân dung Nguyễn Ngọc Bảo Hân" class="w-full h-full object-cover object-top" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Left-Side Black Cat in Yellow Star Sticker (from user's image) -->
+              <div class="absolute -left-8 sm:-left-10 bottom-8 z-30 w-24 sm:w-28 transform -rotate-12 hover:rotate-0 transition-transform pointer-events-none drop-shadow-md">
+                <img src="assets/images/star_cat_pin.png" alt="Sticker mèo đen ngôi sao vàng" class="w-full h-auto object-contain" />
+              </div>
+
+              <!-- Bottom-Right Real Cutout Red Star Sticker (from reference image) -->
+              <div class="w-16 h-16 absolute -bottom-3 -right-6 z-20 transform rotate-12 pointer-events-none drop-shadow-md">
+                <img src="assets/images/star_red_real.png" alt="Ngôi sao đỏ trang trí" class="w-full h-full object-contain" />
+              </div>
+
+              <!-- Bottom Name Sticky Note -->
+              <div class="absolute -bottom-7 left-1/2 -translate-x-1/2 z-30 bg-white border border-choco/20 rounded-xl px-4 py-2.5 shadow-md w-[275px] sm:w-[310px] text-center transform rotate-2">
+                <div class="font-editorial font-bold text-xs sm:text-sm text-choco leading-snug">
+                  Nguyễn Ngọc Bảo Hân - 25090550
+                </div>
+                <div class="text-xs font-bold text-choco mt-0.5">
+                  Ngành: Quản Trị Thương Hiệu
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Chocolate Ticker Strip -->
+        <div class="bg-choco text-butter py-2.5 overflow-hidden border-t border-choco">
+          <div class="ticker-track text-xs sm:text-sm font-semibold tracking-wide whitespace-nowrap">
+            <span class="mx-4">🍪 Digital portfolio</span>
+            <span class="mx-4">• Nguyễn Ngọc Bảo Hân</span>
+            <span class="mx-4">• <span class="whitespace-nowrap">MSSV: 25090550</span></span>
+            <span class="mx-4">• Lớp 25TH3 · VNU-SIS</span>
+            <span class="mx-4">• Nhập môn Công nghệ số và AI (VNU1001)</span>
+            <span class="mx-4">🍪 Digital portfolio</span>
+            <span class="mx-4">• Nguyễn Ngọc Bảo Hân</span>
+            <span class="mx-4">• <span class="whitespace-nowrap">MSSV: 25090550</span></span>
+            <span class="mx-4">• Lớp 25TH3 · VNU-SIS</span>
+            <span class="mx-4">• Nhập môn Công nghệ số và AI (VNU1001)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- About Profile Section -->
+      <div id="about-profile" class="max-w-5xl mx-auto px-4 sm:px-6 pt-14 space-y-14">
+        <div class="reveal grid md:grid-cols-12 gap-8 items-center cream-choco-dots-soft rounded-3xl border border-choco/15 p-6 sm:p-10 shadow-sm">
+          <!-- Left Sky-Blue Card with Paperclip và VNU-SIS Logo -->
+          <div class="md:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-xs rounded-2xl bg-[#A9CCF0] border-2 border-choco/15 p-6 text-choco shadow-sm">
+              <div class="space-y-4 pt-1">
+                <div class="bg-white/95 rounded-xl p-2.5 inline-block border border-white shadow-sm">
+                  <img src="assets/images/vnu_sis_logo.png" alt="Logo VNU-SIS" class="h-9 w-auto object-contain" />
+                </div>
+                <p class="font-editorial italic text-lg sm:text-xl font-medium leading-snug text-choco">
+                  “Học công nghệ số không chỉ để biết dùng công cụ, mà để làm việc thông minh, sáng tạo và có trách nhiệm hơn.”
+                </p>
+                <div class="pt-1">
+                  <button type="button" onclick="navigateTo('projects')" class="inline-flex items-center gap-1.5 bg-butterDeep text-choco text-xs sm:text-sm font-bold px-4 py-2 rounded-full border border-choco/20 hover:bg-butter transition">
+                    <span>Xem bài làm</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Personal Info và Lined Metadata -->
+          <div class="md:col-span-7 space-y-5">
+            <div>
+              <p class="text-xs sm:text-sm font-bold text-muted">Đôi nét về em</p>
+              <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-choco mt-1">
+                Nguyễn Ngọc Bảo Hân
+              </h2>
+            </div>
+            <p class="text-sm sm:text-base text-ink/85 font-medium leading-relaxed">
+              Em là sinh viên lớp <strong>25TH3</strong> tại <strong>Trường Đại học Khoa học Liên ngành và Nghệ thuật - ĐHQGHN (VNU-SIS)</strong>. Em yêu thích nghiên cứu chiến lược thương hiệu (đặc biệt là ngành F&amp;B và bán lẻ). Sau giờ học, em thích đọc sách, chụp ảnh và làm các sản phẩm truyền thông như video, infographic, đây cũng là lý do mà em vô cùng hứng thú với bộ môn này!
+            </p>
+            <div class="divide-y divide-choco/10 border-t border-b border-choco/10 text-sm">
+              <div class="py-3 flex justify-between gap-4">
+                <span class="font-bold text-muted whitespace-nowrap">Mã sinh viên (MSSV)</span>
+                <span class="font-bold text-choco whitespace-nowrap">25090550</span>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <span class="font-bold text-muted">Lớp sinh hoạt</span>
+                <span class="font-bold text-choco">25TH3 · VNU-SIS</span>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <span class="font-bold text-muted">Học phần</span>
+                <span class="font-bold text-choco text-right">Nhập môn Công nghệ số và Ứng dụng AI (VNU1001 QHK4)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mục tiêu học tập và định hướng & Mục tiêu của portfolio -->
+        <div class="reveal grid md:grid-cols-2 gap-6">
+          <div class="bg-butter rounded-3xl border border-choco/15 p-6 sm:p-8 shadow-sm space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 border border-choco/15 text-xs sm:text-sm font-bold text-choco">
+              <i data-lucide="compass" class="w-4 h-4"></i>
+              <span>01 · Định hướng cá nhân</span>
+            </div>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-choco">Mục tiêu học tập và định hướng</h3>
+            <p class="text-sm sm:text-base font-medium text-ink/90 leading-relaxed">
+              Em đặt ra ba mục tiêu cụ thể cho học phần này:
+            </p>
+            <ul class="space-y-2.5 text-sm sm:text-base font-medium text-ink/85 leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-choco shrink-0"></span>
+                <span>Hiểu đúng cách một công cụ AI hoạt động để dùng nó có kiểm soát.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-choco shrink-0"></span>
+                <span>Rèn thói quen tổ chức dữ liệu và tra cứu thông tin một cách có hệ thống.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-choco shrink-0"></span>
+                <span>Biết đặt ra giới hạn cho bản thân khi dùng AI trong các bài tập ngôn ngữ.</span>
+              </li>
+            </ul>
+            <div class="rounded-2xl bg-white/85 border border-choco/10 p-4 text-sm sm:text-base font-medium text-ink/90 leading-relaxed">
+              <strong class="text-choco">Định hướng lâu dài:</strong> Dùng thành thạo các công cụ số phục vụ việc học, nhưng luôn giữ vai trò người quyết định thay vì để công cụ làm thay.
+            </div>
+          </div>
+
+          <div class="bg-skyNote rounded-3xl border border-choco/15 p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 border border-choco/15 text-xs sm:text-sm font-bold text-choco">
+                <i data-lucide="book-open" class="w-4 h-4"></i>
+                <span>02 · Giá trị lưu trữ</span>
+              </div>
+              <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-choco">Mục tiêu của portfolio</h3>
+              <p class="text-sm sm:text-base font-medium text-ink/85 leading-relaxed">
+                Portfolio này được lập ra để thể hiện các kỹ năng số em đã học qua sáu bài thực hành, lưu trữ sản phẩm cá nhân ở một nơi cố định để dễ truy cập và chia sẻ, và ghi lại quá trình tiến bộ của bản thân.
+              </p>
+              <p class="text-sm sm:text-base font-medium text-ink/85 leading-relaxed">
+                Mỗi bài tập đều trình bày đầy đủ mục tiêu, các bước thực hiện, sản phẩm cuối cùng và phần tự đánh giá, để người xem có thể theo dõi trọn vẹn cách em làm ra từng sản phẩm.
+              </p>
+            </div>
+            <div class="pt-2">
+              <button type="button" onclick="navigateTo('projects')" class="inline-flex items-center gap-2 bg-choco text-butter text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full hover:bg-chocoSoft transition shadow-sm">
+                <span>Khám phá 6 bài thực hành</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PROJECTS OVERVIEW ("Những trang đã viết") ==================== -->
+    <section id="view-projects" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10">
+      <div class="text-center space-y-2.5 reveal">
+        <p class="text-xs sm:text-sm font-bold text-muted">Tổng hợp 6 bài thực hành</p>
+        <h1 class="font-editorial text-4xl sm:text-5xl font-bold text-choco">Những trang kiến thức</h1>
+        <p class="text-sm sm:text-base font-medium text-muted max-w-xl mx-auto">
+          Mỗi chiếc bánh quy là những kiến thức được em trình bày cẩn thận, cô đọng lại từ bài 1 - bài 6. Xin mời thầy/cô chạm vào từng thẻ để xem chi tiết ạ!
+        </p>
+      </div>
+
+      <!-- 6 Round Cookie Note Project Cards (3x2 Grid) -->
+      <div id="project-cards-container" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7 place-items-center">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Bottom Jump to Conclusion -->
+      <div class="reveal rounded-3xl bg-choco text-butter p-7 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-md">
+        <div class="space-y-2">
+          <p class="text-xs sm:text-sm font-bold text-butterDeep">Chặng cuối · Tổng kết</p>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-bold">
+            Những điều đọng lại sau 6 bài thực hành.
+          </h3>
+          <p class="text-sm text-butter/90 font-medium max-w-md">
+            Xem lại những trải nghiệm cá nhân, kỹ năng tâm đắc nhất và các thách thức đã vượt qua khi xây dựng Portfolio.
+          </p>
+        </div>
+        <button type="button" onclick="navigateTo('conclusion')" class="shrink-0 inline-flex items-center gap-2 bg-butter text-choco text-sm font-bold px-5 py-3 rounded-full hover:bg-butterDeep transition">
+          <span>Xem tổng kết</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2B: PROJECT DETAIL ==================== -->
+    <section id="view-project-detail" class="hidden">
+      <!-- Dynamic Content Injected Here -->
+    </section>
+
+    <!-- ==================== VIEW 3: CONCLUSION ==================== -->
+    <section id="view-conclusion" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
+      <!-- Header & Reflection with Cake Note -->
+      <div class="rounded-3xl bg-butter border border-choco/15 p-7 sm:p-11 grid md:grid-cols-12 gap-8 items-center relative overflow-hidden shadow-sm">
+        <div class="md:col-span-8 space-y-4">
+          <p class="text-xs sm:text-sm font-bold text-muted">Tổng kết dự án Portfolio</p>
+          <h1 class="font-editorial text-4xl sm:text-5xl font-bold text-choco leading-tight">
+            Những điều mang theo.
+          </h1>
+          <div class="space-y-3.5 text-sm sm:text-base font-medium text-ink/90 leading-relaxed">
+            <p>
+              Thật lòng mà nói, lúc mới bắt đầu học phần này, em nghĩ học phần này sẽ vô cùng hóc búa và lo sợ rằng mình sẽ làm không tốt. Nhưng khi tự tay đi qua từng bài thực hành, tham gia các buổi zoom hướng dẫn cho đến lúc tự dựng nên trang Portfolio này, em mới thấy mình thay đổi nhiều hơn mình tưởng.
+            </p>
+            <p>
+              Điều em nhận ra rõ nhất là công nghệ hay AI không hề thay thế hoàn toàn con người. Có những lúc em gõ prompt cả chục lần mà AI vẫn trả lời chung chung, hoặc làm xong một chiếc poster nhìn lại mới phát hiện lỗi chính tả nhỏ xíu phải ngồi sửa lại từ đầu. Chính những lần loay hoay đó giúp em hiểu rằng: công cụ sẽ là trợ thủ đắc lực nếu bản thân mình biết mình đang làm gì và mong muốn điều gì.
+            </p>
+            <p>
+              Là một sinh viên ngành Quản trị Thương hiệu, em thấy những gì mình gom góp được từ 6 bài tập nhỏ này giống như những nguyên liệu đầu tiên trong một căn bếp vậy - có thể chưa hoàn hảo, nhưng đủ để em tự tin hơn rất nhiều khi bước vào các môn chuyên ngành và những dự án truyền thông sau này.
+            </p>
+          </div>
+        </div>
+
+        <!-- Cutout Strawberry Shortcake Bakery Note -->
+        <div class="md:col-span-4 flex flex-col items-center justify-center">
+          <div class="relative w-56 sm:w-64 transform rotate-2 hover:rotate-0 transition-transform duration-300 drop-shadow-md">
+            <img src="assets/images/cake_note.png" alt="Ghi chú bánh kem dâu tổng kết" class="w-full h-auto object-contain select-none" />
+          </div>
+          <p class="mt-3 text-xs font-bold text-choco/80 text-center">
+            Ghi chú nhỏ cuối hành trình VNU1001 🍓
+          </p>
+        </div>
+      </div>
+
+      <!-- 5 Round Cookie Reflection Note Cards (3 top + 2 centered bottom) -->
+      <div class="flex flex-wrap justify-center gap-7">
+        <article class="reveal card-lift cookie-note-circle relative overflow-hidden w-full max-w-[300px] aspect-square rounded-full bg-pinkFrost border-2 border-dashed border-choco/25 p-7 flex flex-col items-center justify-center text-center">
+          <img src="assets/images/cookie_1.jpg" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-85 scale-105 saturate-125" />
+          <div class="pointer-events-none absolute inset-0 cookie-scrim"></div>
+          <div class="relative z-10 space-y-1.5">
+            <span class="inline-block text-[11px] font-bold text-choco bg-white/80 px-2.5 py-0.5 rounded-full">01 · Trải nghiệm tổng thể</span>
+            <h3 class="font-editorial text-lg font-bold text-choco">Sáu mảnh ghép kết nối</h3>
+            <p class="text-xs sm:text-sm font-semibold text-ink leading-relaxed">
+              Từ quản lý tệp, lọc nguồn học thuật, viết Prompt đến làm việc nhóm, sáng tạo nội dung và đạo đức AI tạo thành hành trình liền mạch.
+            </p>
+          </div>
+        </article>
+
+        <article class="reveal card-lift cookie-note-circle relative overflow-hidden w-full max-w-[300px] aspect-square rounded-full bg-skyNote border-2 border-dashed border-choco/25 p-7 flex flex-col items-center justify-center text-center">
+          <img src="assets/images/cookie_2.jpg" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-85 scale-105 saturate-125" />
+          <div class="pointer-events-none absolute inset-0 cookie-scrim"></div>
+          <div class="relative z-10 space-y-1.5">
+            <span class="inline-block text-[11px] font-bold text-choco bg-white/80 px-2.5 py-0.5 rounded-full">02 · Kiến thức và kỹ năng</span>
+            <h3 class="font-editorial text-lg font-bold text-choco">Nền tảng số vững vàng</h3>
+            <p class="text-xs sm:text-sm font-semibold text-ink leading-relaxed">
+              Nắm vững viết Prompt theo Role + CoT, đánh giá tài liệu qua DOI/Google Scholar, tổ chức Drive 2 cấp và phối hợp nhiều công cụ AI.
+            </p>
+          </div>
+        </article>
+
+        <article class="reveal card-lift cookie-note-circle relative overflow-hidden w-full max-w-[300px] aspect-square rounded-full bg-butter border-2 border-dashed border-choco/25 p-7 flex flex-col items-center justify-center text-center">
+          <img src="assets/images/cookie_3.jpg" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-85 scale-105 saturate-125" />
+          <div class="pointer-events-none absolute inset-0 cookie-scrim"></div>
+          <div class="relative z-10 space-y-1.5">
+            <span class="inline-block text-[11px] font-bold text-choco bg-white/80 px-2.5 py-0.5 rounded-full">03 · Điểm tâm đắc nhất</span>
+            <h3 class="font-editorial text-lg font-bold text-choco">AI là Co-pilot</h3>
+            <p class="text-xs sm:text-sm font-semibold text-ink leading-relaxed">
+              Điều phối Gemini, Imagen và Canva AI tạo poster <em>"Smart AI Habits"</em> — nhận ra giá trị thật nằm ở khả năng biên tập của con người.
+            </p>
+          </div>
+        </article>
+
+        <article class="reveal card-lift cookie-note-circle relative overflow-hidden w-full max-w-[300px] aspect-square rounded-full bg-mintCream border-2 border-dashed border-choco/25 p-7 flex flex-col items-center justify-center text-center">
+          <img src="assets/images/cookie_4.jpg" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-85 scale-105 saturate-125" />
+          <div class="pointer-events-none absolute inset-0 cookie-scrim"></div>
+          <div class="relative z-10 space-y-1.5">
+            <span class="inline-block text-[11px] font-bold text-choco bg-white/80 px-2.5 py-0.5 rounded-full">04 · Thách thức gặp phải</span>
+            <h3 class="font-editorial text-lg font-bold text-choco">Tổng hợp và tinh gọn</h3>
+            <p class="text-xs sm:text-sm font-semibold text-ink leading-relaxed">
+              Chuyển hóa các báo cáo Word/PDF dài thành giao diện web súc tích mà vẫn giữ đủ bảng số liệu và ảnh minh chứng đối soát.
+            </p>
+          </div>
+        </article>
+
+        <article class="reveal card-lift cookie-note-circle relative overflow-hidden w-full max-w-[300px] aspect-square rounded-full bg-lavenderSugar border-2 border-dashed border-choco/25 p-7 flex flex-col items-center justify-center text-center">
+          <img src="assets/images/cookie_5.jpg" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-85 scale-105 saturate-125" />
+          <div class="pointer-events-none absolute inset-0 cookie-scrim"></div>
+          <div class="relative z-10 space-y-1.5">
+            <span class="inline-block text-[11px] font-bold text-choco bg-white/80 px-2.5 py-0.5 rounded-full">05 · Liêm chính học thuật</span>
+            <h3 class="font-editorial text-lg font-bold text-choco">Minh bạch và trách nhiệm</h3>
+            <p class="text-xs sm:text-sm font-semibold text-ink leading-relaxed">
+              Luôn thực hành Bộ 6 nguyên tắc cá nhân: kiểm chứng đa nguồn, bảo mật dữ liệu và trích dẫn AI chuẩn APA trong mọi bài nộp.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Closing Chocolate Banner -->
+      <div class="reveal rounded-3xl bg-choco text-butter p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <h3 class="font-editorial italic text-2xl sm:text-3xl font-semibold">“Giữ sự tò mò. Giữ cả trách nhiệm.”</h3>
+          <p class="text-sm text-butter/90 font-medium">Nguyễn Ngọc Bảo Hân · <span class="whitespace-nowrap">MSSV: 25090550</span> · Lớp 25TH3 · VNU-SIS</p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="navigateTo('thanks')" class="bg-butter text-choco text-sm font-bold px-4 py-2.5 rounded-full hover:bg-butterDeep transition">
+            Trang cảm ơn →
+          </button>
+          <button type="button" onclick="navigateTo('about')" class="bg-white/15 text-butter text-sm font-bold px-4 py-2.5 rounded-full hover:bg-white/25 transition">
+            Về giới thiệu
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== VIEW 4: THANK YOU (TRANG CẢM ƠN) ==================== -->
+    <section id="view-thanks" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10">
+      <div class="relative overflow-hidden rounded-3xl bg-pinkFrost border border-choco/15 p-8 sm:p-12 text-center space-y-6 shadow-sm">
+        <div class="mx-auto w-28 h-28 rounded-full bg-white stamp-circle p-2 flex items-center justify-center shadow-sm">
+          <img src="assets/images/cookie_2.jpg" alt="Bánh quy cảm ơn" class="w-full h-full object-cover rounded-full" />
+        </div>
+        <div class="space-y-3 max-w-2xl mx-auto">
+          <p class="text-lg sm:text-xl font-bold text-chocoSoft">Lời cảm ơn chân thành</p>
+          <h1 class="font-editorial text-4xl sm:text-5xl font-bold text-choco">
+            Xin chân thành cảm ơn!
+          </h1>
+          <p class="text-sm sm:text-base font-medium text-ink/85 leading-relaxed">
+            Ban đầu, khi mới nghe về dự án portfolio, em thật sự cảm thấy rất mơ hồ vì bản thân không biết phải thực hiện như thế nào, tuy nhiên nhờ có sự giúp đỡ tận tình từ thầy cô mà bản thân em đã tự tin hơn nhiều để thực hiện dự án này một cách trọn vẹn.
+          </p>
+          <p class="text-sm sm:text-base font-medium text-ink/85 leading-relaxed">
+            Em xin gửi lời cảm ơn sâu sắc tới <strong>Thầy/Cô giảng dạy học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo (VNU1001 QHK4)</strong> cùng <strong>Trường Đại học Khoa học Liên ngành và Nghệ thuật — ĐHQGHN (VNU-SIS)</strong> đã truyền cảm hứng và trang bị cho em những kỹ năng số thiết thực, tư duy phản biện và chuẩn mực liêm chính học thuật.
+          </p>
+        </div>
+
+        <div class="pt-2 flex flex-col items-center gap-3">
+          <button type="button" onclick="sendCookieThanks()" class="inline-flex items-center gap-2 bg-choco text-butter text-sm font-bold px-6 py-3 rounded-full hover:bg-chocoSoft transition shadow-md">
+            <span>Gửi một chiếc bánh quy cảm ơn 🍪</span>
+          </button>
+          <p id="thanks-toast" class="text-xs sm:text-sm font-bold text-choco bg-butter/90 border border-choco/15 px-4 py-2 rounded-full hidden"></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-choco text-butter/90 py-6 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
+      <div class="leading-snug">
+        <div>🍪 <strong class="text-butter">Nguyễn Ngọc Bảo Hân</strong> · <span class="whitespace-nowrap">MSSV: 25090550</span></div>
+        <div class="text-butter/80">Lớp 25TH3 · VNU-SIS</div>
+      </div>
+      <div class="font-medium">Học phần: Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo (VNU1001 QHK4)</div>
+    </div>
+  </footer>
+
+  <!-- Confetti / Flower Burst Canvas -->
+  <canvas id="confetti-canvas" class="fixed inset-0 z-50 pointer-events-none hidden"></canvas>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-choco/85 backdrop-blur-sm items-center justify-center p-4" onclick="closeLightbox(event)">
+    <div class="relative max-w-4xl w-full bg-creamBg rounded-2xl p-3 sm:p-4 shadow-2xl border border-choco/15" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-choco/10">
+        <p id="lightbox-caption" class="text-sm font-bold text-choco pr-4"></p>
+        <button type="button" onclick="closeLightbox()" class="w-8 h-8 rounded-full bg-butter hover:bg-butterDeep flex items-center justify-center text-choco transition" aria-label="Đóng ảnh">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="max-h-[78vh] overflow-auto flex justify-center bg-white rounded-xl p-2">
+        <img id="lightbox-img" src="" alt="Ảnh minh chứng" class="max-w-full h-auto rounded-lg object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PROJECTS = [
+      {
+        id: 1,
+        code: 'Bài 01',
+        cookieImg: 'assets/images/cookie_1.jpg',
+        flavor: 'Sô-cô-la chip',
+        moduleLabel: 'Bài thực hành 01 · Mục 1.4',
+        title: 'Thao tác cơ bản với tệp tin và thư mục',
+        shortDesc: 'Thiết lập cấu trúc thư mục khoa học, quy tắc đặt tên tệp chuẩn và thực hành 11 thao tác quản lý tệp trên File Explorer.',
+        cardBg: 'bg-pinkFrost',
+        leftBg: 'bg-butter',
+        topicIntro: 'Trong môi trường học tập số, việc quản lý tệp tin và thư mục khoa học là kỹ năng nền tảng giúp sinh viên lưu trữ bài giảng, tài liệu tham khảo và bài tập nhóm một cách ngăn nắp, tránh thất lạc hoặc ghi đè dữ liệu. Bài thực hành này tập trung chuẩn hóa thao tác trên Windows File Explorer và quy tắc đặt tên tệp không dấu.',
+        goal: 'Làm chủ các thao tác nền tảng trên Windows File Explorer (tạo, đổi tên, sao chép, di chuyển, xóa tạm vào Recycle Bin và xóa vĩnh viễn Shift + Delete) để tổ chức dữ liệu học tập ngăn nắp.',
+        steps: [
+          { num: '01', text: 'Mở File Explorer (Windows + E), truy cập Documents và tạo thư mục gốc ThucHanh_Nguyễn Ngọc Bảo Hân.' },
+          { num: '02', text: 'Tạo tệp GhiChu.txt bên trong thư mục, sau đó đổi tên (Rename) thành GhiChuQuanTrong.txt.' },
+          { num: '03', text: 'Tạo thư mục con TaiLieu; thực hành Copy và Paste GhiChuQuanTrong.txt và Cut và Paste DiChuyen.txt vào TaiLieu.' },
+          { num: '04', text: 'Thực hành Delete vào Thùng rác (Recycle Bin) và xóa vĩnh viễn DiChuyen.txt bằng Shift + Delete.' }
+        ],
+        highlights: [
+          { label: 'Cấu trúc 2 cấp', text: 'Thư mục ThucHanh_Nguyễn Ngọc Bảo Hân chứa thư mục con TaiLieu rõ ràng.' },
+          { label: '11 bước chuẩn hóa', text: 'Đầy đủ ảnh chụp màn hình từng thao tác từ khởi tạo đến Recycle Bin.' },
+          { label: 'Phân biệt Copy / Cut', text: 'Nắm vững sự khác biệt giữa sao chép giữ bản gốc và di chuyển, Delete vs Shift + Delete.' }
+        ],
+        extraHtml: `
+          <div class="rounded-2xl bg-creamBg border border-choco/10 p-5 space-y-2">
+            <h4 class="font-editorial text-base font-bold text-choco">Cây thư mục thực hành đã thiết lập</h4>
+            <div class="font-mono text-xs sm:text-sm bg-white rounded-xl p-4 border border-choco/10 space-y-1 text-ink overflow-x-auto">
+              <div>📁 Documents /</div>
+              <div class="pl-4">└── 📁 <strong>ThucHanh_Nguyễn Ngọc Bảo Hân</strong> /</div>
+              <div class="pl-10">├── 📄 GhiChuQuanTrong.txt</div>
+              <div class="pl-10">└── 📁 <strong>TaiLieu</strong> / (GhiChuQuanTrong.txt, DiChuyen.txt)</div>
+            </div>
+            <p class="text-xs sm:text-sm font-medium text-ink/85 leading-relaxed pt-1">
+              <strong class="text-choco">Lý do thiết kế và quy tắc đặt tên:</strong> Tách biệt thư mục gốc theo cú pháp <code class="bg-white px-1.5 py-0.5 rounded border border-black/10">ThucHanh_[HoTen]</code> giúp định danh cá nhân khi nộp bài; đặt tên tệp không dấu theo quy tắc PascalCase (<code class="bg-white px-1.5 py-0.5 rounded border border-black/10">GhiChuQuanTrong.txt</code>) tránh lỗi mã hóa khi đồng bộ đám mây và phân tách rõ dữ liệu lưu trữ (<code class="bg-white px-1.5 py-0.5 rounded border border-black/10">TaiLieu</code>) với bản nháp.
+            </p>
+          </div>
+        `,
+        lessonLearned: 'Bài thực hành đầu tiên giúp em nắm vững các thao tác nền tảng trên Windows File Explorer như tạo, đổi tên, sao chép, di chuyển, cũng như phân biệt rõ giữa xóa tạm thời vào Recycle Bin và xóa vĩnh viễn bằng Shift + Delete. Qua đó, em rèn được thói quen tổ chức cây thư mục theo cấu trúc phân cấp và đặt tên tệp không dấu chuẩn hóa, tạo nền tảng để lưu trữ tài liệu học tập gọn gàng, dễ tra cứu và tránh thất lạc dữ liệu khi làm việc lâu dài.',
+        evidences: [
+          { src: 'assets/images/bt1_7.jpg', caption: 'Bước 2–3: Truy cập Documents và tạo thư mục ThucHanh_Nguyễn Ngọc Bảo Hân' },
+          { src: 'assets/images/bt1_8.jpg', caption: 'Bước 4: Mở vào bên trong thư mục vừa tạo' },
+          { src: 'assets/images/bt1_9.jpg', caption: 'Bước 5: Tạo tệp văn bản GhiChu.txt' },
+          { src: 'assets/images/bt1_10.jpg', caption: 'Bước 6: Đổi tên tệp thành GhiChuQuanTrong.txt' },
+          { src: 'assets/images/bt1_11.jpg', caption: 'Bước 7: Tạo thư mục con TaiLieu' },
+          { src: 'assets/images/bt1_12.jpg', caption: 'Bước 8a: Chọn Copy tệp GhiChuQuanTrong.txt' },
+          { src: 'assets/images/bt1_1.jpg', caption: 'Bước 8b: Dán bản sao GhiChuQuanTrong.txt vào TaiLieu' },
+          { src: 'assets/images/bt1_2.jpg', caption: 'Bước 9a: Tạo tệp DiChuyen.txt và chọn Cut (Ctrl + X)' },
+          { src: 'assets/images/bt1_3.jpg', caption: 'Bước 9b: Dán di chuyển DiChuyen.txt vào thư mục TaiLieu' },
+          { src: 'assets/images/bt1_4.jpg', caption: 'Bước 10a: Xóa tệp GhiChuQuanTrong.txt vào Recycle Bin' },
+          { src: 'assets/images/bt1_5.jpg', caption: 'Bước 10b: Kiểm tra tệp đã chuyển vào Thùng rác (Recycle Bin)' },
+          { src: 'assets/images/bt1_6.jpg', caption: 'Bước 11: Xác nhận xóa vĩnh viễn DiChuyen.txt bằng Shift + Delete' }
+        ]
+      },
+      {
+        id: 2,
+        code: 'Bài 02',
+        cookieImg: 'assets/images/cookie_2.jpg',
+        flavor: 'Mứt dâu tây',
+        moduleLabel: 'Bài thực hành 02 · Mục 2.4',
+        title: 'Tìm kiếm và đánh giá thông tin học thuật',
+        shortDesc: 'Tra cứu bằng toán tử nâng cao trên Google Scholar/Crossref/OpenAlex và đánh giá độ tin cậy 12 tài liệu về chuyển đổi số ngân hàng.',
+        cardBg: 'bg-skyNote',
+        leftBg: 'bg-skyNote',
+        topicIntro: 'Chuyển đổi số đang tái định hình toàn diện hoạt động vận hành và doanh thu của hệ thống ngân hàng Việt Nam giai đoạn 2019–2026. Bài thực hành này áp dụng chiến lược từ khóa song ngữ kết hợp các toán tử tìm kiếm nâng cao và tiêu chí thẩm định độ tin cậy để xây dựng bộ tài liệu tham khảo học thuật đáng tin cậy.',
+        goal: 'Tìm kiếm, sàng lọc và đánh giá độ tin cậy nguồn thông tin học thuật cho chủ đề: "Tác động của chuyển đổi số đến hiệu quả hoạt động của các ngân hàng thương mại Việt Nam giai đoạn 2019–2026".',
+        steps: [
+          { num: '01', text: 'Xác định 2 câu hỏi nghiên cứu (tác động lên ROA, ROE, CIR và các yếu tố điều tiết như quy mô, sở hữu nhà nước).' },
+          { num: '02', text: 'Triển khai từ khóa song ngữ trên Google Scholar, Crossref, OpenAlex, ScienceDirect, Emerald, MDPI, NHNN và World Bank.' },
+          { num: '03', text: 'Lọc 12 nguồn chất lượng cao (7 bài báo khoa học, 2 chương sách/báo cáo, 3 nguồn chính sách và tổ chức quốc tế) có DOI rõ ràng.' },
+          { num: '04', text: 'Đánh giá độ tin cậy (Rất cao / Cao), ưu điểm – hạn chế từng nguồn và trích dẫn chuẩn Harvard Style.' }
+        ],
+        highlights: [
+          { label: '12 nguồn uy tín', text: 'Kết hợp bài báo kinh tế lượng (GMM, FGLS, fixed-effects) và văn bản chính sách NHNN.' },
+          { label: 'Thẩm định đa chiều', text: 'Đối chiếu phương pháp nghiên cứu, cỡ mẫu ngân hàng và độ mới dữ liệu 2019–2026.' },
+          { label: 'Chuẩn Harvard Style', text: 'Toàn bộ danh mục tài liệu tham khảo được định dạng chuẩn kèm DOI.' }
+        ],
+        extraHtml: `
+          <div class="rounded-2xl bg-creamBg border border-choco/10 p-5 space-y-5">
+            <div class="space-y-1.5">
+              <h4 class="font-editorial text-lg font-bold text-choco">I. Phương pháp tìm kiếm thông tin (Tương tác)</h4>
+              <p class="text-xs sm:text-sm text-muted font-medium">Nhấn vào từng từ khóa hoặc toán tử bên dưới để xem mô phỏng truy vấn thực tế.</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <p class="text-xs sm:text-sm font-bold text-choco">1. Từ khóa tìm kiếm đã sử dụng:</p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="selectBt2Kw(this, 0)" class="bt2-kw-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-choco text-butter border border-choco transition">"digital transformation" "bank performance" Vietnam</button>
+                <button type="button" onclick="selectBt2Kw(this, 1)" class="bt2-kw-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-choco border border-choco/15 hover:bg-butter transition">(ROA OR ROE OR CIR) AND "commercial banks" Vietnam</button>
+                <button type="button" onclick="selectBt2Kw(this, 2)" class="bt2-kw-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-choco border border-choco/15 hover:bg-butter transition">chuyển đổi số ngân hàng thương mại Việt Nam</button>
+                <button type="button" onclick="selectBt2Kw(this, 3)" class="bt2-kw-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-choco border border-choco/15 hover:bg-butter transition">digital banking efficiency GMM FGLS Vietnam</button>
+              </div>
+              <div id="bt2-kw-preview" class="rounded-xl bg-white border border-choco/15 px-4 py-2.5 text-xs sm:text-sm font-mono text-choco flex items-center gap-2">
+                <i data-lucide="search" class="w-4 h-4 text-muted shrink-0"></i>
+                <span id="bt2-kw-text">"digital transformation" "bank performance" Vietnam</span>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <p class="text-xs sm:text-sm font-bold text-choco">2. Toán tử tìm kiếm nâng cao:</p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="selectBt2Op(this, 0)" class="bt2-op-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-choco text-butter border border-choco transition">"..." (Ngoặc kép)</button>
+                <button type="button" onclick="selectBt2Op(this, 1)" class="bt2-op-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-choco border border-choco/15 hover:bg-butter transition">AND / OR</button>
+                <button type="button" onclick="selectBt2Op(this, 2)" class="bt2-op-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-choco border border-choco/15 hover:bg-butter transition">site:</button>
+                <button type="button" onclick="selectBt2Op(this, 3)" class="bt2-op-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-choco border border-choco/15 hover:bg-butter transition">filetype:pdf</button>
+                <button type="button" onclick="selectBt2Op(this, 4)" class="bt2-op-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-choco border border-choco/15 hover:bg-butter transition">2019..2026</button>
+                <button type="button" onclick="selectBt2Op(this, 5)" class="bt2-op-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-choco border border-choco/15 hover:bg-butter transition">- (Loại trừ)</button>
+              </div>
+              <div id="bt2-op-box" class="rounded-xl bg-white border border-choco/15 p-3.5 text-xs sm:text-sm space-y-1">
+                <p class="font-bold text-choco" id="bt2-op-title">"..." (Ngoặc kép)</p>
+                <p class="text-ink/85" id="bt2-op-desc">Tìm chính xác cụm từ khóa học thuật, loại bỏ kết quả rời rạc.</p>
+                <p class="font-mono text-xs bg-creamBg px-2.5 py-1 rounded border border-choco/10 inline-block" id="bt2-op-ex">"digital transformation" "commercial banks"</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-creamBg border border-choco/10 p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-editorial text-lg font-bold text-choco">II. Bảng tổng hợp 12 nguồn học thuật</h4>
+              <div class="flex items-center gap-1.5 text-xs sm:text-sm">
+                <button type="button" onclick="filterSources('all')" class="src-filter-btn px-3 py-1 rounded-full bg-choco text-butter font-semibold" data-filter="all">Tất cả (12)</button>
+                <button type="button" onclick="filterSources('Rất cao')" class="src-filter-btn px-3 py-1 rounded-full bg-white text-choco border border-choco/15 font-semibold" data-filter="Rất cao">⭐⭐⭐ Rất cao (4)</button>
+                <button type="button" onclick="filterSources('Cao')" class="src-filter-btn px-3 py-1 rounded-full bg-white text-choco border border-choco/15 font-semibold" data-filter="Cao">⭐⭐ Cao (8)</button>
+              </div>
+            </div>
+            <div class="overflow-x-auto bg-white rounded-xl border border-choco/10 p-2">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b border-choco/10 text-muted">
+                    <th class="py-2.5 px-2 font-bold">STT</th>
+                    <th class="py-2.5 px-2 font-bold">Tác giả / Nguồn</th>
+                    <th class="py-2.5 px-2 font-bold">Năm</th>
+                    <th class="py-2.5 px-2 font-bold">Loại tài liệu</th>
+                    <th class="py-2.5 px-2 font-bold">Độ tin cậy</th>
+                    <th class="py-2.5 px-2 font-bold">Điểm nổi bật</th>
+                  </tr>
+                </thead>
+                <tbody id="bt2-sources-body" class="divide-y divide-choco/5"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-creamBg border border-choco/10 p-5 space-y-3">
+            <h4 class="font-editorial text-lg font-bold text-choco">III. Thẩm định chi tiết từng nguồn (Nhấn để mở rộng)</h4>
+            <div id="bt2-accordion-list" class="space-y-2"></div>
+          </div>
+        `,
+        lessonLearned: 'Việc kết hợp chiến lược tìm kiếm với các toán tử nâng cao ("...", AND/OR, site:, filetype:pdf) trên Google Scholar, Crossref, OpenAlex cùng bộ tiêu chí thẩm định độ tin cậy giúp em sàng lọc được 12 nguồn học thuật và chính sách uy tín (từ các tạp chí bình duyệt, Ngân hàng Nhà nước, World Bank, Deloitte) cho đề tài chuyển đổi số ngân hàng. Bài học lớn nhất em rút ra là không dừng lại ở kết quả tìm kiếm đầu tiên, mà luôn phải đối chiếu phương pháp nghiên cứu, cỡ mẫu, DOI và độ mới của dữ liệu để đảm bảo nền tảng lý thuyết vững chắc.',
+        evidences: []
+      },
+      {
+        id: 3,
+        code: 'Bài 03',
+        cookieImg: 'assets/images/cookie_3.jpg',
+        flavor: 'Kem bơ cốm',
+        moduleLabel: 'Bài thực hành 03 · Mục 3.4',
+        title: 'Viết Prompt hiệu quả cho các tác vụ học tập',
+        shortDesc: 'Thử nghiệm và so sánh 3 cấp độ Prompt (Cơ bản → Cải tiến → Nâng cao Role + CoT) qua 3 tác vụ Quản trị Thương hiệu.',
+        cardBg: 'bg-butter',
+        leftBg: 'bg-mintCream',
+        topicIntro: 'AI tạo sinh hoạt động dựa trên xác suất ngữ cảnh, nên câu lệnh (Prompt) càng mơ hồ thì câu trả lời càng chung chung. Bài thực hành này đặt ra 3 tác vụ học tập gắn trực tiếp với ngành Quản trị Thương hiệu và F&B (SERVQUAL, Brand Equity Aaker, bộ đề ôn tập) để kiểm chứng sự khác biệt giữa 3 cấp độ viết Prompt theo mô hình CLEAR.',
+        goal: 'So sánh hiệu quả giữa Prompt cơ bản, Prompt cải tiến và Prompt nâng cao (Role + Chain-of-Thought + Ràng buộc đầu ra + Few-shot) trong học tập.',
+        steps: [
+          { num: '01', text: 'Tác vụ 1: Tóm tắt mô hình SERVQUAL (5 thành phần RATER) và ứng dụng F&B (Mixue, Gong Cha, Highlands).' },
+          { num: '02', text: 'Tác vụ 2: Giải thích khái niệm Brand Equity (Aaker 1991) với ví dụ Vinamilk, Mixue và takeaway thực tiễn.' },
+          { num: '03', text: 'Tác vụ 3: Tạo bộ 12 câu hỏi ôn tập (40% dễ – 40% trung bình – 20% nâng cao) kèm giải thích và gợi ý đáp án.' },
+          { num: '04', text: 'Đánh giá lý do Prompt nâng cao vượt trội và tổng hợp 8 nguyên tắc viết Prompt hiệu quả.' }
+        ],
+        highlights: [
+          { label: 'Mô hình CLEAR + CoT', text: 'Gán vai giảng viên + suy nghĩ từng bước giúp đầu ra chính xác và có chiều sâu.' },
+          { label: 'Ngữ cảnh Việt Nam', text: 'Ví dụ Mixue, Gong Cha, Vinamilk giúp lý thuyết gắn sát thực tế sinh viên.' },
+          { label: 'Tinh chỉnh lặp lại', text: 'Prompt tốt được tối ưu qua 2–3 vòng dựa trên kết quả thực tế.' }
+        ],
+        extraHtml: `
+          <!-- Khung nguyên tắc áp dụng: Mô hình CLEAR -->
+          <div class="rounded-2xl bg-creamBg border border-choco/10 p-5 space-y-3">
+            <div class="space-y-1">
+              <h4 class="font-editorial text-lg sm:text-xl font-bold text-choco">Khung nguyên tắc áp dụng: Mô hình CLEAR</h4>
+              <p class="text-xs sm:text-sm text-ink/85 leading-relaxed">
+                Ba mức Prompt trong bài được xây dựng theo hướng tăng dần độ rõ ràng và ngữ cảnh, bám sát mô hình <strong>CLEAR</strong> (Context, Role, Explicit instruction, Audience, Refine) kết hợp <em>Role prompting</em> và <em>Chain-of-Thought</em>.
+              </p>
+              <p class="text-xs font-semibold text-chocoSoft">• Nhấp từng yếu tố để xem cách em áp dụng.</p>
+            </div>
+            <div id="bt3-clear-list" class="space-y-2"></div>
+          </div>
+
+          <!-- Tác vụ 1 -->
+          <div class="rounded-2xl bg-creamBg border border-choco/10 p-5 space-y-3">
+            <div class="space-y-1">
+              <h4 class="font-editorial text-lg sm:text-xl font-bold text-choco">Tác vụ 1: Tóm tắt mô hình SERVQUAL &amp; ứng dụng F&amp;B</h4>
+              <p class="text-xs font-semibold text-chocoSoft">• Nhấp vào từng prompt để xem phản hồi lý thuyết và ảnh minh chứng tương ứng của AI.</p>
+            </div>
+            <div id="bt3-task1-list" class="space-y-2.5"></div>
+            <div class="rounded-xl bg-white/90 border border-choco/15 p-4 text-xs sm:text-sm text-ink/90 leading-relaxed">
+              <strong class="text-choco">So sánh kết quả:</strong> Prompt cơ bản chỉ liệt kê rời rạc 5 yếu tố; Prompt cải tiến đã có cấu trúc 4 mục trong 180–220 từ nhưng ví dụ còn chung chung; Prompt nâng cao (Role + CoT 4 bước) phân tích sâu 5 thành phần RATER gắn trực tiếp với Mixue, Gong Cha và Highlands.
+            </div>
+          </div>
+
+          <!-- Tác vụ 2 -->
+          <div class="rounded-2xl bg-creamBg border border-choco/10 p-5 space-y-3">
+            <div class="space-y-1">
+              <h4 class="font-editorial text-lg sm:text-xl font-bold text-choco">Tác vụ 2: Giải thích khái niệm Brand Equity (Aaker 1991)</h4>
+              <p class="text-xs font-semibold text-chocoSoft">• Nhấp vào từng prompt để xem phản hồi tương ứng của AI.</p>
+            </div>
+            <div id="bt3-task2-list" class="space-y-2.5"></div>
+            <div class="rounded-xl bg-white/90 border border-choco/15 p-4 text-xs sm:text-sm text-ink/90 leading-relaxed">
+              <strong class="text-choco">So sánh kết quả:</strong> Prompt cơ bản chỉ trả lời định nghĩa sách giáo khoa khô khan; Prompt cải tiến bổ sung ví dụ thương hiệu Việt Nam; Prompt nâng cao đối chiếu trực quan 2 mô hình định vị Vinamilk &amp; Mixue kèm takeaway ứng dụng thực tiễn.
+            </div>
+          </div>
+
+          <!-- Tác vụ 3 -->
+          <div class="rounded-2xl bg-creamBg border border-choco/10 p-5 space-y-3">
+            <div class="space-y-1">
+              <h4 class="font-editorial text-lg sm:text-xl font-bold text-choco">Tác vụ 3: Tạo bộ 12 câu hỏi ôn tập ngành F&amp;B</h4>
+              <p class="text-xs font-semibold text-chocoSoft">• Nhấp vào từng prompt để xem phản hồi lý thuyết và ảnh minh chứng tương ứng của AI.</p>
+            </div>
+            <div id="bt3-task3-list" class="space-y-2.5"></div>
+            <div class="rounded-xl bg-white/90 border border-choco/15 p-4 text-xs sm:text-sm text-ink/90 leading-relaxed">
+              <strong class="text-choco">So sánh kết quả:</strong> Prompt cơ bản sinh câu hỏi quá dễ và dàn trải; Prompt cải tiến tạo được 10 câu có đáp án nhưng chưa chuẩn tỷ lệ; Prompt nâng cao xuất ra đúng ma trận 12 câu (40% dễ – 40% trung bình – 20% nâng cao) kèm giải thích bẫy tư duy.
+            </div>
+          </div>
+
+          <!-- Bảng so sánh & Cơ chế hoạt động -->
+          <div class="rounded-2xl bg-creamBg border border-choco/10 p-5 space-y-4">
+            <h4 class="font-editorial text-lg sm:text-xl font-bold text-choco">So sánh tổng quát theo cơ chế &amp; 8 nguyên tắc viết Prompt</h4>
+            <div class="overflow-x-auto rounded-xl border border-choco/15 bg-white">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-choco text-butter">
+                    <th class="p-3 font-bold">Tiêu chí</th>
+                    <th class="p-3 font-bold">Prompt cơ bản</th>
+                    <th class="p-3 font-bold">Prompt cải tiến</th>
+                    <th class="p-3 font-bold">Prompt nâng cao</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-choco/10 text-ink/90">
+                  <tr>
+                    <td class="p-3 font-bold text-choco">Ràng buộc đặt vào mô hình</td>
+                    <td class="p-3">Rất lỏng</td>
+                    <td class="p-3">Trung bình (độ dài, mục cố định)</td>
+                    <td class="p-3">Chặt (Role + CoT + cấu trúc + tỷ lệ)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold text-choco">Tác động phân phối xác suất</td>
+                    <td class="p-3">Rơi về phương án trung bình, chung chung</td>
+                    <td class="p-3">Khoanh vùng đúng chủ đề</td>
+                    <td class="p-3">Định hình toàn bộ đường đi lập luận</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold text-choco">Kỹ thuật Prompt</td>
+                    <td class="p-3">Zero-shot đơn giản</td>
+                    <td class="p-3">Giới hạn phạm vi + định dạng</td>
+                    <td class="p-3">Role + Step-by-step CoT + Few-shot</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold text-choco">Điểm đầu ra F&amp;B</td>
+                    <td class="p-3">Ngắn, thiếu chiều sâu</td>
+                    <td class="p-3">Đủ ý nhưng còn hơi khô</td>
+                    <td class="p-3">Chuyên sâu, gắn Mixue, Gong Cha, Vinamilk</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details open class="rounded-xl bg-white border border-choco/10 p-4 group">
+              <summary class="cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm font-bold text-choco">
+                <span>1. Cơ chế hoạt động của AI (Tại sao Prompt nâng cao vượt trội?)</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-muted group-open:rotate-180 transition-transform"></i>
+              </summary>
+              <p class="mt-2.5 text-xs sm:text-sm font-medium text-ink/85 leading-relaxed">
+                Mô hình ngôn ngữ lớn (LLM) dự đoán từ tiếp theo dựa trên xác suất ngữ cảnh. Khi dùng Prompt cơ bản, không gian xác suất quá rộng nên AI trả lời chung chung. Khi gán <strong>Role</strong> (thu hẹp miền kiến thức chuyên ngành Quản trị Thương hiệu), kết hợp <strong>Chain-of-Thought</strong> (buộc mô hình sinh các bước lập luận trung gian trước khi kết luận) và <strong>Ràng buộc đầu ra</strong> (giới hạn số từ, ví dụ F&amp;B Việt Nam), độ chính xác và tính ứng dụng tăng rõ rệt.
+              </p>
+            </details>
+            <details class="rounded-xl bg-white border border-choco/10 p-4 group">
+              <summary class="cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm font-bold text-choco">
+                <span>2. Bộ 8 nguyên tắc viết Prompt hiệu quả cho sinh viên</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-muted group-open:rotate-180 transition-transform"></i>
+              </summary>
+              <ul class="mt-2.5 grid sm:grid-cols-2 gap-2 text-xs sm:text-sm text-ink/85 font-medium">
+                <li><strong>1. Gán vai (Role):</strong> Định vị góc nhìn chuyên gia/giảng viên.</li>
+                <li><strong>2. Ngữ cảnh rõ:</strong> Nêu rõ môn học, ngành hàng (F&amp;B, bán lẻ).</li>
+                <li><strong>3. Chain-of-Thought:</strong> Yêu cầu phân tích từng bước trước khi chốt ý.</li>
+                <li><strong>4. Ràng buộc độ dài:</strong> Quy định số từ, số mục, cấu trúc bảng/bullet.</li>
+                <li><strong>5. Few-shot mẫu:</strong> Đưa 1–2 ví dụ định dạng mong muốn.</li>
+                <li><strong>6. Gắn thực tiễn VN:</strong> Chỉ định thương hiệu Việt Nam (Mixue, Vinamilk).</li>
+                <li><strong>7. Tinh chỉnh lặp:</strong> Hỏi nối tiếp 2–3 vòng để đào sâu chi tiết.</li>
+                <li><strong>8. Kiểm chứng lại:</strong> Luôn đối chiếu lý thuyết với giáo trình gốc.</li>
+              </ul>
+            </details>
+          </div>
+        `,
+        lessonLearned: 'Qua việc thử nghiệm 3 cấp độ Prompt từ cơ bản đến nâng cao (Role + Chain-of-Thought + Ràng buộc đầu ra) trên các bài toán Quản trị Thương hiệu (SERVQUAL, Brand Equity Aaker, bộ câu hỏi F&B), em hiểu rằng chất lượng câu trả lời của AI phụ thuộc trực tiếp vào cách người dùng đặt ngữ cảnh và giới hạn yêu cầu. AI sẽ phát huy hiệu quả cao nhất khi em cung cấp đủ dữ liệu đầu vào, định hướng tư duy từng bước và luôn kiểm tra lại kết quả thay vì chấp nhận câu trả lời chung chung.',
+        evidences: []
+      },
+      {
+        id: 4,
+        code: 'Bài 04',
+        cookieImg: 'assets/images/cookie_4.jpg',
+        flavor: 'Sô-cô-la cốm',
+        moduleLabel: 'Bài thực hành 04 · Mục 4.4',
+        title: 'Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm',
+        shortDesc: 'Vận hành bộ 3 Messenger, Google Docs và Google Drive trong dự án nhóm 6 thành viên nghiên cứu Circle K, GS25 và 7-Eleven.',
+        cardBg: 'bg-mintCream',
+        leftBg: 'bg-pinkFrost',
+        topicIntro: 'Làm việc nhóm trực tuyến đòi hỏi quy ước giao tiếp, phân công và lưu trữ tài liệu rõ ràng để tránh chồng chéo công việc. Trong bài thực hành này, nhóm 6 thành viên của em triển khai dự án phân tích định vị thương hiệu 3 chuỗi cửa hàng tiện lợi Circle K, GS25 và 7-Eleven bằng bộ công cụ Messenger, Google Docs và Google Drive.',
+        goal: 'Thiết lập và vận hành đồng bộ Messenger, Google Docs và Google Drive để điều phối dự án nhóm chuyên ngành Quản trị thương hiệu trong 1 tuần.',
+        steps: [
+          { num: '01', text: 'Messenger: Tạo Poll chốt giờ họp (21h30–22h30), ghim nhiệm vụ và cập nhật tiến độ tối thiểu 3 lần/tuần.' },
+          { num: '02', text: 'Google Docs: Trực tiếp viết phần "So sánh định vị thương hiệu của 3 thương hiệu", dùng Comment và Suggesting để phản biện.' },
+          { num: '03', text: 'Google Drive: Tổ chức cây thư mục 2 cấp (01_DeCuong, 02_TaiLieu_KhaoSat, 03_BanThao_NoiDung) và đặt tên [MãNhóm]_[TênĐầuViệc]_[Ngày].' },
+          { num: '04', text: 'Phân quyền Editor cho 6 thành viên và Viewer cho liên kết chia sẻ, hoàn thành 100% 5 đầu việc cá nhân.' }
+        ],
+        highlights: [
+          { label: '5/5 nhiệm vụ (100%)', text: 'Minh bạch đóng góp qua Version History trên Google Docs và tin nhắn Messenger.' },
+          { label: '3 thách thức và giải pháp', text: 'Giải quyết triệt để lệch lịch học, xung đột chỉnh sửa và lưu file tùy tiện.' },
+          { label: 'Dự án thực tế', text: 'Đề tài nhóm: "Đánh giá tầm nhìn, sứ mệnh, giá trị cốt lõi và định vị của Circle K, GS25 và 7-Eleven".' }
+        ],
+        extraHtml: `
+          <!-- Khung nguyên tắc phối hợp nhóm -->
+          <div class="rounded-2xl bg-creamBg border border-choco/10 p-5 space-y-3">
+            <div class="space-y-1">
+              <h4 class="font-editorial text-lg sm:text-xl font-bold text-choco">Nguyên tắc phối hợp nhóm trực tuyến</h4>
+              <p class="text-xs sm:text-sm text-ink/85 leading-relaxed">
+                Nhóm 6 thành viên thống nhất 4 quy ước nền tảng trước khi bắt đầu đề tài <strong>Circle K, GS25 và 7-Eleven</strong> để đảm bảo tiến độ và tính minh bạch.
+              </p>
+              <p class="text-xs font-semibold text-chocoSoft">• Nhấp từng nguyên tắc để xem cách nhóm áp dụng.</p>
+            </div>
+            <div id="bt4-rules-list" class="space-y-2"></div>
+          </div>
+
+          <!-- Quy trình vận hành bộ 3 công cụ (Accordion kết hợp lý thuyết + ảnh minh chứng) -->
+          <div class="rounded-2xl bg-creamBg border border-choco/10 p-5 space-y-3">
+            <div class="space-y-1">
+              <h4 class="font-editorial text-lg sm:text-xl font-bold text-choco">Vận hành bộ 3 công cụ nhóm (Lý thuyết &amp; Minh chứng)</h4>
+              <p class="text-xs font-semibold text-chocoSoft">• Nhấp vào từng công cụ để xem nội dung thực hành chi tiết cùng ảnh chụp màn hình.</p>
+            </div>
+            <div id="bt4-tools-acc-list" class="space-y-2.5"></div>
+          </div>
+
+          <!-- 3 thách thức và giải pháp + Bảng tổng hợp -->
+          <div class="rounded-2xl bg-creamBg border border-choco/10 p-5 space-y-3">
+            <div class="space-y-1">
+              <h4 class="font-editorial text-lg sm:text-xl font-bold text-choco">3 thách thức điều phối nhóm &amp; Bảng tổng hợp</h4>
+              <p class="text-xs font-semibold text-chocoSoft">• Nhấp từng thách thức để xem giải pháp thực tế của nhóm.</p>
+            </div>
+            <div id="bt4-challenges-list" class="space-y-2"></div>
+
+            <div class="overflow-x-auto rounded-xl border border-choco/15 bg-white mt-3">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-choco text-butter">
+                    <th class="p-3 font-bold">Công cụ</th>
+                    <th class="p-3 font-bold">Vai trò trong dự án</th>
+                    <th class="p-3 font-bold">Quy ước áp dụng</th>
+                    <th class="p-3 font-bold">Kết quả đối soát</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-choco/10 text-ink/90">
+                  <tr>
+                    <td class="p-3 font-bold text-choco">💬 Messenger</td>
+                    <td class="p-3">Trao đổi nhanh, chốt lịch họp</td>
+                    <td class="p-3">Poll giờ 21h30–22h30, ghim việc, báo cáo 3 lần/tuần</td>
+                    <td class="p-3">100% thành viên nắm rõ deadline</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold text-choco">📄 Google Docs</td>
+                    <td class="p-3">Soạn thảo &amp; phản biện nội dung</td>
+                    <td class="p-3">Chia mục theo tên, bật Suggesting/Comment</td>
+                    <td class="p-3">Minh bạch qua Version History (5/5 việc)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold text-choco">📁 Google Drive</td>
+                    <td class="p-3">Lưu trữ &amp; phân quyền tài liệu</td>
+                    <td class="p-3">Cây 2 cấp, đặt tên chuẩn, Editor/Viewer</td>
+                    <td class="p-3">Không thất lạc file, dễ tra cứu</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `,
+        lessonLearned: 'Phối hợp đồng bộ Messenger, Google Docs và Google Drive trong dự án nhóm 6 thành viên nghiên cứu Circle K, GS25 và 7-Eleven giúp em rèn kỹ năng làm việc nhóm có kỷ luật trong môi trường số. Từ việc thống nhất khung giờ họp qua Poll, dùng chế độ Suggesting/Comment để tránh xung đột nội dung, theo dõi Version History đến chuẩn hóa cây thư mục và phân quyền Editor/Viewer, em nhận ra công cụ cộng tác chỉ thực sự hiệu quả khi cả nhóm cùng tuân thủ quy ước chung và giao tiếp minh bạch.',
+        evidences: []
+      },
+      {
+        id: 5,
+        code: 'Bài 05',
+        cookieImg: 'assets/images/cookie_5.jpg',
+        flavor: 'Nhung đỏ kem phô mai',
+        moduleLabel: 'Bài thực hành 05 · Mục 5.4',
+        title: 'Sử dụng AI tạo sinh hỗ trợ sáng tạo nội dung',
+        shortDesc: 'Kết hợp Google Gemini, Gemini Imagen và Canva AI thiết kế infographic "SMART AI HABITS – 5 Golden Rules for Using AI Responsibly at University".',
+        cardBg: 'bg-lavenderSugar',
+        leftBg: 'bg-lavenderSugar',
+        topicIntro: 'AI tạo sinh mở ra khả năng sản xuất nội dung đa phương tiện nhanh chóng, nhưng sản phẩm truyền thông chỉ thực sự thuyết phục khi có sự biên tập và kiểm soát thẩm mỹ từ người học. Bài thực hành này kết hợp Google Gemini, Gemini Imagen và Canva AI để thiết kế poster "SMART AI HABITS – 5 Golden Rules for Using AI Responsibly at University".',
+        goal: 'Phối hợp đồng bộ 3 nhóm công cụ AI tạo sinh (văn bản, hình ảnh, gợi ý bố cục) để hoàn thiện sản phẩm infographic truyền thông học đường.',
+        steps: [
+          { num: '01', text: 'Google Gemini: Lên 5 nguyên tắc cốt lõi, rồi tối ưu thành tiếng Anh ngắn gọn (< 4 từ tiêu đề, < 15 từ mô tả) kèm slogan.' },
+          { num: '02', text: 'Gemini (Imagen): Tạo hình minh họa flat vector tông xanh dương – tím, chọn lọc và cắt cúp bỏ chi tiết thừa.' },
+          { num: '03', text: 'Canva AI (Magic Design): Tham khảo layout poster dọc, sau đó tự chỉnh font sans-serif, độ tương phản và căn lề.' },
+          { num: '04', text: 'So sánh ưu/nhược điểm từng công cụ và đúc kết mô hình: Định hướng → Tương tác → Biên tập.' }
+        ],
+        highlights: [
+          { label: 'Infographic hoàn chỉnh', text: 'Poster "SMART AI HABITS" với slogan "Use AI as a Co-pilot, not an Autopilot!".' },
+          { label: 'Phối hợp 3 công cụ', text: 'Gemini xử lý chữ, Imagen tạo hình vector, Canva AI gợi ý khung và con người hậu kỳ.' },
+          { label: 'Kiểm soát thẩm mỹ', text: 'Không sao chép thô mà chủ động tinh chỉnh bố cục, khoảng trắng và độ tương phản.' }
+        ],
+        extraHtml: `
+          <div class="rounded-2xl bg-creamBg border border-choco/10 p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-editorial text-lg font-bold text-choco">Sản phẩm Poster và Tư liệu sáng tạo AI</h4>
+              <span class="px-3 py-1 rounded-full bg-butter text-choco text-xs font-bold border border-choco/15">Slogan: "Use AI as a Co-pilot, not an Autopilot!"</span>
+            </div>
+            <div class="grid md:grid-cols-12 gap-4 items-start">
+              <div class="md:col-span-7 bg-white rounded-2xl border border-choco/10 p-3 shadow-sm">
+                <img src="assets/images/bt5_infographic.jpg" alt="Infographic SMART AI HABITS" onclick="openLightbox(this.src, 'Sản phẩm cuối cùng: Infographic SMART AI HABITS – 5 Golden Rules')" class="evidence-img w-full rounded-xl object-contain max-h-[430px] bg-creamBg" />
+                <p class="text-xs font-semibold text-muted text-center mt-2">Sản phẩm cuối cùng: Infographic "SMART AI HABITS – 5 Golden Rules" (Nhấn để phóng to)</p>
+              </div>
+              <div class="md:col-span-5 space-y-3">
+                <div class="bg-white rounded-2xl border border-choco/10 p-3 shadow-sm">
+                  <img src="assets/images/bt5_illust.jpg" alt="Vector AI minh họa" onclick="openLightbox(this.src, 'Hình minh họa flat vector tạo từ Gemini Imagen')" class="evidence-img w-full rounded-xl object-contain max-h-44 bg-creamBg" />
+                  <p class="text-xs font-semibold text-muted text-center mt-1.5">Minh họa vector từ Gemini Imagen (Nhấn để phóng to)</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-choco/10 p-3 shadow-sm">
+                  <img src="assets/images/bt5_canva.jpg" alt="Tinh chỉnh bố cục trên Canva AI" onclick="openLightbox(this.src, 'Tinh chỉnh layout, font chữ và độ tương phản trên Canva AI')" class="evidence-img w-full rounded-xl object-contain max-h-44 bg-creamBg" />
+                  <p class="text-xs font-semibold text-muted text-center mt-1.5">Hậu kỳ bố cục trên Canva AI (Nhấn để phóng to)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-creamBg border border-choco/10 p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-editorial text-lg font-bold text-choco">Quy trình phối hợp 3 công cụ AI (Tương tác)</h4>
+              <div class="flex flex-wrap gap-1.5 text-xs sm:text-sm">
+                <button type="button" onclick="selectBt5Stage(1)" class="bt5-stage-btn px-3 py-1 rounded-full bg-choco text-butter font-semibold" data-stage="1">1. Google Gemini</button>
+                <button type="button" onclick="selectBt5Stage(2)" class="bt5-stage-btn px-3 py-1 rounded-full bg-white text-choco border border-choco/15 font-semibold" data-stage="2">2. Gemini Imagen</button>
+                <button type="button" onclick="selectBt5Stage(3)" class="bt5-stage-btn px-3 py-1 rounded-full bg-white text-choco border border-choco/15 font-semibold" data-stage="3">3. Canva AI</button>
+              </div>
+            </div>
+            <div id="bt5-stage-detail" class="rounded-xl bg-white border border-choco/10 p-4 text-xs sm:text-sm space-y-2"></div>
+          </div>
+        `,
+        lessonLearned: 'Khi kết hợp Google Gemini, Gemini Imagen và Canva AI để hoàn thiện infographic "SMART AI HABITS", em học được quy trình sáng tạo theo ba bước Định hướng → Tương tác → Biên tập. AI hỗ trợ rất nhanh ở khâu lên ý tưởng, viết thông điệp súc tích và tạo hình minh họa nền, nhưng chính con người mới là người quyết định bố cục, độ tương phản, tính nhất quán thẩm mỹ và sửa lại những chi tiết thừa để sản phẩm cuối cùng thật sự chỉn chu.',
+        evidences: [
+          { src: 'assets/images/bt5_p1.jpg', caption: 'Đầu ra Prompt 1 từ Google Gemini: 5 nguyên tắc cốt lõi' },
+          { src: 'assets/images/bt5_p2.jpg', caption: 'Đầu ra Prompt 2 từ Google Gemini: Nội dung tiếng Anh súc tích và Slogan' }
+        ]
+      },
+      {
+        id: 6,
+        code: 'Bài 06',
+        cookieImg: 'assets/images/cookie_6.jpg',
+        flavor: 'Caramel giòn',
+        moduleLabel: 'Bài thực hành 06 · Mục 6.4',
+        title: 'Sử dụng AI có trách nhiệm trong học tập và nghiên cứu',
+        shortDesc: 'Nghiên cứu chính sách ĐHQGHN, phân tích ranh giới liêm chính học thuật, trích dẫn AI chuẩn APA và xây dựng Bộ 6 nguyên tắc cá nhân.',
+        cardBg: 'bg-biscuitTan',
+        leftBg: 'bg-biscuitTan',
+        topicIntro: 'Khi AI ngày càng phổ biến trong giảng đường đại học, việc phân định rõ ranh giới giữa sử dụng AI hỗ trợ học tập hợp lý và gian lận học thuật trở thành yêu cầu bắt buộc. Bài thực hành này tổng hợp 5 định hướng của Đại học Quốc gia Hà Nội (ĐHQGHN), thực hành khai báo AI Disclosure Statement chuẩn APA 7th và xây dựng bộ 6 nguyên tắc cá nhân kèm infographic tuyên truyền.',
+        goal: 'Tìm hiểu định hướng của ĐHQGHN về AI, phân tích ranh giới liêm chính học thuật, thực hành trích dẫn AI minh bạch theo chuẩn APA 7th và xây dựng bộ nguyên tắc cá nhân kèm infographic tiếng Việt.',
+        steps: [
+          { num: '01', text: 'Nghiên cứu 5 định hướng của ĐHQGHN: khuyến khích có định hướng, liêm chính học thuật, minh bạch giải trình, tuân thủ môn học, bảo mật.' },
+          { num: '02', text: 'Phân tích ranh giới Hỗ trợ hợp lý vs Gian lận học thuật, bản quyền, ảo giác thông tin (Hallucination) và tác động tư duy.' },
+          { num: '03', text: 'Thực hành AI Disclosure Statement và trích dẫn Google Gemini (2026) theo chuẩn APA (7th edition).' },
+          { num: '04', text: 'Xây dựng Bộ 6 nguyên tắc cá nhân xoay quanh thông điệp cốt lõi "AI là trợ lý, không phải người làm thay".' }
+        ],
+        highlights: [
+          { label: '6 nguyên tắc cá nhân', text: 'Human-in-the-Loop, Verify Everything, No Copy-Paste, Full Transparency, Data Privacy, Course Policy.' },
+          { label: 'Trích dẫn chuẩn APA', text: 'Khai báo minh bạch công cụ, phạm vi hỗ trợ và tự chịu trách nhiệm học thuật.' },
+          { label: 'Thông điệp cốt lõi', text: '"AI là trợ lý, không phải người làm thay" — đặt tư duy sinh viên làm trung tâm.' }
+        ],
+        extraHtml: `
+          <div class="rounded-2xl bg-creamBg border border-choco/10 p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-editorial text-lg font-bold text-choco">Ranh giới sử dụng AI trong học thuật</h4>
+              <div class="flex gap-1.5 text-xs sm:text-sm">
+                <button type="button" onclick="selectBt6Boundary('good')" class="bt6-bound-btn px-3 py-1 rounded-full bg-choco text-butter font-semibold" data-bound="good">✅ Hỗ trợ hợp lý</button>
+                <button type="button" onclick="selectBt6Boundary('bad')" class="bt6-bound-btn px-3 py-1 rounded-full bg-white text-choco border border-choco/15 font-semibold" data-bound="bad">⚠️ Gian lận học thuật</button>
+              </div>
+            </div>
+            <div id="bt6-boundary-box" class="rounded-xl bg-white border border-choco/10 p-4 text-xs sm:text-sm space-y-2"></div>
+          </div>
+
+          <div class="rounded-2xl bg-creamBg border border-choco/10 p-5 space-y-3">
+            <div class="space-y-1">
+              <h4 class="font-editorial text-lg font-bold text-choco">Bộ 6 nguyên tắc cá nhân về sử dụng AI có trách nhiệm</h4>
+              <p class="text-xs font-semibold text-chocoSoft">• Nhấp vào từng nguyên tắc để bật/tắt nội dung chi tiết.</p>
+            </div>
+            <div class="space-y-2">
+              <div class="rounded-xl overflow-hidden border border-choco/15 bg-white">
+                <button type="button" onclick="toggleAccItem(this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left bg-butter/60 ring-2 ring-choco/25 hover:bg-butter/40 transition">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    
+                    <span class="text-xs sm:text-sm font-bold text-choco">1. Chủ thể tư duy (Human-in-the-Loop)</span>
+                  </div>
+                  <span class="acc-plus shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold bg-choco text-butter">−</span>
+                </button>
+                <div class=" px-4 py-3 border-t border-choco/10 text-xs sm:text-sm text-ink/85 font-medium leading-relaxed bg-white">
+                  Luôn tự phác thảo dàn ý, đặt câu hỏi nghiên cứu và lập luận cốt lõi trước khi tham khảo gợi ý từ AI.
+                </div>
+              </div>
+              <div class="rounded-xl overflow-hidden border border-choco/15 bg-white">
+                <button type="button" onclick="toggleAccItem(this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left bg-white hover:bg-butter/40 transition">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    
+                    <span class="text-xs sm:text-sm font-bold text-choco">2. Kiểm chứng đa nguồn (Verify Everything)</span>
+                  </div>
+                  <span class="acc-plus shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold bg-choco/10 text-choco">+</span>
+                </button>
+                <div class="hidden px-4 py-3 border-t border-choco/10 text-xs sm:text-sm text-ink/85 font-medium leading-relaxed bg-white">
+                  Đối chiếu mọi số liệu, trích dẫn và tên tác giả qua giáo trình, Google Scholar hoặc DOI gốc để tránh tin nhầm thông tin sai lệch.
+                </div>
+              </div>
+              <div class="rounded-xl overflow-hidden border border-choco/15 bg-white">
+                <button type="button" onclick="toggleAccItem(this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left bg-white hover:bg-butter/40 transition">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    
+                    <span class="text-xs sm:text-sm font-bold text-choco">3. Không sao chép thô (No Copy-Paste)</span>
+                  </div>
+                  <span class="acc-plus shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold bg-choco/10 text-choco">+</span>
+                </button>
+                <div class="hidden px-4 py-3 border-t border-choco/10 text-xs sm:text-sm text-ink/85 font-medium leading-relaxed bg-white">
+                  Tuyệt đối không nộp nguyên văn đoạn văn do AI sinh ra; luôn tổng hợp, phản biện và viết lại bằng văn phong cá nhân.
+                </div>
+              </div>
+              <div class="rounded-xl overflow-hidden border border-choco/15 bg-white">
+                <button type="button" onclick="toggleAccItem(this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left bg-white hover:bg-butter/40 transition">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    
+                    <span class="text-xs sm:text-sm font-bold text-choco">4. Minh bạch trích dẫn (Full Transparency)</span>
+                  </div>
+                  <span class="acc-plus shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold bg-choco/10 text-choco">+</span>
+                </button>
+                <div class="hidden px-4 py-3 border-t border-choco/10 text-xs sm:text-sm text-ink/85 font-medium leading-relaxed bg-white">
+                  Ghi rõ tên công cụ AI, phiên bản, thời điểm sử dụng và phạm vi hỗ trợ (AI Disclosure Statement) theo chuẩn APA 7th.
+                </div>
+              </div>
+              <div class="rounded-xl overflow-hidden border border-choco/15 bg-white">
+                <button type="button" onclick="toggleAccItem(this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left bg-white hover:bg-butter/40 transition">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    
+                    <span class="text-xs sm:text-sm font-bold text-choco">5. Bảo mật dữ liệu (Data Privacy)</span>
+                  </div>
+                  <span class="acc-plus shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold bg-choco/10 text-choco">+</span>
+                </button>
+                <div class="hidden px-4 py-3 border-t border-choco/10 text-xs sm:text-sm text-ink/85 font-medium leading-relaxed bg-white">
+                  Không nhập đề thi nội bộ, bảng điểm, thông tin cá nhân hoặc dữ liệu nhạy cảm của nhóm lên các chatbot công cộng.
+                </div>
+              </div>
+              <div class="rounded-xl overflow-hidden border border-choco/15 bg-white">
+                <button type="button" onclick="toggleAccItem(this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left bg-white hover:bg-butter/40 transition">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    
+                    <span class="text-xs sm:text-sm font-bold text-choco">6. Tuân thủ học phần (Course Policy)</span>
+                  </div>
+                  <span class="acc-plus shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold bg-choco/10 text-choco">+</span>
+                </button>
+                <div class="hidden px-4 py-3 border-t border-choco/10 text-xs sm:text-sm text-ink/85 font-medium leading-relaxed bg-white">
+                  Chủ động đọc kỹ yêu cầu của từng giảng viên về mức độ cho phép dùng AI cho bài tập, tiểu luận hay dự án nhóm.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-creamBg border border-choco/10 p-5 space-y-3">
+            <div class="space-y-1">
+              <h4 class="font-editorial text-lg font-bold text-choco">5 định hướng của ĐHQGHN và khai báo chuẩn APA 7th</h4>
+              <p class="text-xs font-semibold text-chocoSoft">• Nhấp từng mục để xem chi tiết quy định và mẫu khai báo.</p>
+            </div>
+            <div class="space-y-2">
+              <div class="rounded-xl overflow-hidden border border-choco/15 bg-white">
+                <button type="button" onclick="toggleAccItem(this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left bg-white hover:bg-butter/40 transition">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-200/80 text-sky-900">ĐHQGHN</span>
+                    <span class="text-xs sm:text-sm font-bold text-choco">5 định hướng cốt lõi của ĐHQGHN về sử dụng AI trong học tập</span>
+                  </div>
+                  <span class="acc-plus shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold bg-choco/10 text-choco">+</span>
+                </button>
+                <div class="hidden px-4 py-3 border-t border-choco/10 text-xs sm:text-sm text-ink/85 font-medium leading-relaxed bg-white">
+                  <ul class="space-y-1.5 list-disc pl-5">
+                    <li><strong>1. Khuyến khích có định hướng:</strong> Xem AI là công cụ hỗ trợ học tập, nghiên cứu và phát triển năng lực số.</li>
+                    <li><strong>2. Giữ vững liêm chính học thuật:</strong> Nghiêm cấm sao chép nguyên văn sản phẩm AI để nộp bài hoặc gian lận thi cử.</li>
+                    <li><strong>3. Minh bạch và giải trình:</strong> Người học phải khai báo rõ công cụ, phạm vi hỗ trợ và chịu trách nhiệm với nội dung cuối cùng.</li>
+                    <li><strong>4. Tuân thủ quy định từng học phần:</strong> Chấp hành mức độ cho phép sử dụng AI của từng giảng viên và môn học.</li>
+                    <li><strong>5. Bảo mật dữ liệu và bản quyền:</strong> Không đưa tài liệu mật, dữ liệu cá nhân hay bài thi lên nền tảng AI công cộng.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="rounded-xl overflow-hidden border border-choco/15 bg-white">
+                <button type="button" onclick="toggleAccItem(this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left bg-white hover:bg-butter/40 transition">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-200/80 text-emerald-900">APA 7th</span>
+                    <span class="text-xs sm:text-sm font-bold text-choco">Mẫu AI Disclosure Statement và Trích dẫn APA 7th chi tiết</span>
+                  </div>
+                  <span class="acc-plus shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold bg-choco/10 text-choco">+</span>
+                </button>
+                <div class="hidden px-4 py-3 border-t border-choco/10 text-xs sm:text-sm text-ink/85 font-medium leading-relaxed bg-white">
+                  <div class="space-y-2">
+                    <p><strong>Trích dẫn tài liệu tham khảo (APA 7th):</strong> Google. (2026). <em>Gemini</em> (Phiên bản 2026) [Mô hình ngôn ngữ lớn]. https://gemini.google.com</p>
+                    <p><strong>Trích dẫn trong văn bản:</strong> (Google, 2026)</p>
+                    <p><strong>Lời khai báo minh bạch (AI Disclosure Statement):</strong> Trong quá trình thực hiện bài tập này, em sử dụng công cụ Google Gemini để hỗ trợ gợi ý khung câu hỏi ôn tập, kiểm tra lỗi chính tả và đề xuất cấu trúc trình bày trực quan. Toàn bộ nội dung chuyên môn, ví dụ thương hiệu Việt Nam, số liệu trích dẫn học thuật và phần biên tập cuối cùng đều do em trực tiếp kiểm chứng từ giáo trình, nguồn DOI uy tín và tự chịu hoàn toàn trách nhiệm học thuật.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-creamBg border border-choco/10 p-5 space-y-3">
+            <div class="space-y-1">
+              <h4 class="font-editorial text-lg sm:text-xl font-bold text-choco">Phân tích các vấn đề đạo đức</h4>
+              <p class="text-xs sm:text-sm text-ink/85 leading-relaxed">
+                Ba vấn đề dưới đây nối thành một chuỗi liên kết với nhau — đặc biệt nhạy cảm với sinh viên ngành <strong>Quản trị Thương hiệu</strong>.
+              </p>
+              <p class="text-xs font-semibold text-chocoSoft">• Nhấp từng vấn đề để bật/tắt phần phân tích.</p>
+            </div>
+            <div class="space-y-2">
+              <div class="rounded-xl overflow-hidden border border-choco/15 bg-white">
+                <button type="button" onclick="toggleAccItem(this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left bg-butter/60 ring-2 ring-choco/25 hover:bg-butter/40 transition">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-200/80 text-amber-900">Vấn đề 01</span>
+                    <span class="text-xs sm:text-sm font-bold text-choco">1. Ranh giới giữa hỗ trợ hợp lý và gian lận</span>
+                  </div>
+                  <span class="acc-plus shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold bg-choco text-butter">−</span>
+                </button>
+                <div class=" px-4 py-3 border-t border-choco/10 text-xs sm:text-sm text-ink/85 font-medium leading-relaxed bg-white">
+                  Lằn ranh không nằm ở việc có dùng AI hay không, mà ở dùng để làm gì và có khai báo không. Dùng AI để giải thích khái niệm, gợi ý dàn ý hay kiểm tra lỗi chính tả là hỗ trợ hợp lý. Nộp nguyên đầu ra AI như bài của mình, hoặc dùng AI trong bài thi cấm dùng, là gian lận. Các định hướng của ĐHQGHN xác định rõ: không khai báo việc dùng AI khi được yêu cầu là hành vi vi phạm liêm chính học thuật. Với bài tập phân tích chiến lược thương hiệu hay viết thông điệp truyền thông của sinh viên <strong>Quản trị Thương hiệu</strong>, lằn ranh này còn hẹp hơn: để AI viết hộ trọn vẹn bài phân tích định vị, slogan hay kế hoạch chiến dịch mà không tự tư duy và kiểm chứng là đã vượt ranh, vì mục tiêu bài tập chính là rèn tư duy thương hiệu của người học.
+                </div>
+              </div>
+              <div class="rounded-xl overflow-hidden border border-choco/15 bg-white">
+                <button type="button" onclick="toggleAccItem(this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left bg-white hover:bg-butter/40 transition">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-200/80 text-amber-900">Vấn đề 02</span>
+                    <span class="text-xs sm:text-sm font-bold text-choco">2. Quyền sở hữu trí tuệ và trích dẫn</span>
+                  </div>
+                  <span class="acc-plus shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold bg-choco/10 text-choco">+</span>
+                </button>
+                <div class="hidden px-4 py-3 border-t border-choco/10 text-xs sm:text-sm text-ink/85 font-medium leading-relaxed bg-white">
+                  Vấn đề này nối thẳng từ vấn đề trên. Khi không khai báo, người học ngầm nhận mình là tác giả của phần do AI tạo — một dạng chiếm dụng. Ngoài ra còn hai lớp phức tạp: đầu ra AI có thể chứa nội dung học từ tác phẩm, chiến dịch hay tài liệu của người khác mà không ghi nguồn (hoặc tạo ra ảo giác thông tin <em>Hallucination</em>), và câu hỏi ai sở hữu văn bản hay hình ảnh do AI tạo vẫn chưa có lời đáp pháp lý thống nhất. Giải pháp thực tế cho sinh viên là luôn trích dẫn việc dùng AI (theo chuẩn APA 7th với Google Gemini) và luôn truy ngược dẫn nguồn gốc cho mọi số liệu thị trường, dữ liệu thương hiệu hay trích dẫn học thuật thay vì tin đầu ra AI như một nguồn nguyên bản.
+                </div>
+              </div>
+              <div class="rounded-xl overflow-hidden border border-choco/15 bg-white">
+                <button type="button" onclick="toggleAccItem(this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left bg-white hover:bg-butter/40 transition">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-200/80 text-amber-900">Vấn đề 03</span>
+                    <span class="text-xs sm:text-sm font-bold text-choco">3. Tác động đến học tập và phát triển kỹ năng</span>
+                  </div>
+                  <span class="acc-plus shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold bg-choco/10 text-choco">+</span>
+                </button>
+                <div class="hidden px-4 py-3 border-t border-choco/10 text-xs sm:text-sm text-ink/85 font-medium leading-relaxed bg-white">
+                  Đây là hệ quả sâu nhất, và nặng nhất với người học trong lĩnh vực sáng tạo và quản trị. Nếu AI làm hộ phần tư duy phân tích insight, lập luận chiến lược và diễn đạt thông điệp, sinh viên vẫn nộp được bài nhưng không phát triển chính năng lực mà môn học muốn rèn. Nghịch lý là: càng lệ thuộc AI để qua môn, người học càng mất đi tư duy phản biện, cảm quan thương hiệu và năng lực giải quyết vấn đề thật — thứ mà điểm số lẽ ra phản ánh. Vì thế, ngay cả khi việc dùng AI hợp pháp và được khai báo, người học vẫn cần tự giới hạn để bảo vệ quá trình học của mình. Ba vấn đề khép lại thành một nguyên tắc chung: <strong>AI được phép khuếch đại năng lực, nhưng không được thay thế trách nhiệm và sự trưởng thành trí tuệ của người học.</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-creamBg border border-choco/10 p-5 space-y-3">
+            <div class="space-y-1">
+              <h4 class="font-editorial text-lg sm:text-xl font-bold text-choco">Đề xuất giải pháp cho các thách thức đạo đức</h4>
+              <p class="text-xs sm:text-sm text-ink/85 leading-relaxed">
+                Ba giải pháp theo ba tầng (thói quen cá nhân, quy định nhà trường, năng lực nhận thức) giúp đặt AI đúng vị trí công cụ.
+              </p>
+              <p class="text-xs font-semibold text-chocoSoft">• Nhấp từng giải pháp để bật/tắt chi tiết.</p>
+            </div>
+            <div class="space-y-2">
+              <div class="rounded-xl overflow-hidden border border-choco/15 bg-white">
+                <button type="button" onclick="toggleAccItem(this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left bg-white hover:bg-butter/40 transition">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-200/80 text-emerald-900">Giải pháp 01</span>
+                    <span class="text-xs sm:text-sm font-bold text-choco">1. Quy tắc “tự viết trước, AI phản biện sau”</span>
+                  </div>
+                  <span class="acc-plus shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold bg-choco/10 text-choco">+</span>
+                </button>
+                <div class="hidden px-4 py-3 border-t border-choco/10 text-xs sm:text-sm text-ink/85 font-medium leading-relaxed bg-white">
+                  Gốc của vấn đề thứ nhất là người học khó tự xác định lằn ranh khi đang làm bài. Giải pháp thực tế là cố định thứ tự thao tác thay vì trông vào ý chí: luôn tự phác thảo dàn ý, tự phân tích tình huống thương hiệu và viết bản nháp đầu bằng năng lực của mình rồi mới đưa AI vào ở vai phản biện, không bao giờ để AI sinh ra câu chữ trước rồi mình sửa lại. Với riêng bài tập ngành <strong>Quản trị Thương hiệu</strong>, em đặt thêm một ranh giới cứng cho bản thân: AI được phép nhận xét lỗi diễn đạt, gợi ý câu hỏi ôn tập hoặc góc nhìn phản biện, nhưng mọi lập luận chiến lược, ví dụ thương hiệu Việt Nam và bài viết nộp đi phải do chính em đặt bút. Về phía nhà trường, giải pháp tương ứng là công bố rõ với từng loại bài tập mức AI được phép: ví dụ bài phân tích case cá nhân hay bài viết sáng tạo thông điệp thì hạn chế AI sinh văn bản, còn bài tìm hiểu chủ đề thì cho phép AI hỗ trợ thu thập ý.
+                </div>
+              </div>
+              <div class="rounded-xl overflow-hidden border border-choco/15 bg-white">
+                <button type="button" onclick="toggleAccItem(this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left bg-white hover:bg-butter/40 transition">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-200/80 text-emerald-900">Giải pháp 02</span>
+                    <span class="text-xs sm:text-sm font-bold text-choco">2. Chuẩn hóa việc khai báo AI (AI Disclosure)</span>
+                  </div>
+                  <span class="acc-plus shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold bg-choco/10 text-choco">+</span>
+                </button>
+                <div class="hidden px-4 py-3 border-t border-choco/10 text-xs sm:text-sm text-ink/85 font-medium leading-relaxed bg-white">
+                  Vấn đề thứ hai kéo dài vì sinh viên muốn trung thực cũng không biết khai báo thế nào cho đúng. Giải pháp là biến việc khai báo AI thành một thao tác chuẩn, đơn giản như trích dẫn tài liệu: mỗi bài nộp kèm một lời khai báo (<strong>AI Disclosure Statement</strong>) ghi rõ đã dùng công cụ nào (ví dụ Google Gemini), cho khâu nào (gợi ý khung câu hỏi, kiểm lỗi chính tả, đề xuất bố cục...), và phần nào là do mình tự viết. Bản thân em đã áp dụng mẫu khai báo chuẩn APA 7th này ngay trong bài tập. Để chống lớp rủi ro AI dẫn lại nội dung của người khác mà không ghi nguồn, giải pháp là không bao giờ coi đầu ra AI là nguồn cuối: mọi số liệu, khái niệm, trích dẫn do AI đưa ra đều phải truy ngược về giáo trình, Google Scholar hoặc nguồn DOI kiểm chứng được rồi mới dùng.
+                </div>
+              </div>
+              <div class="rounded-xl overflow-hidden border border-choco/15 bg-white">
+                <button type="button" onclick="toggleAccItem(this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left bg-white hover:bg-butter/40 transition">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-200/80 text-emerald-900">Giải pháp 03</span>
+                    <span class="text-xs sm:text-sm font-bold text-choco">3. Dùng AI để luyện, không để thay</span>
+                  </div>
+                  <span class="acc-plus shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold bg-choco/10 text-choco">+</span>
+                </button>
+                <div class="hidden px-4 py-3 border-t border-choco/10 text-xs sm:text-sm text-ink/85 font-medium leading-relaxed bg-white">
+                  Vấn đề thứ ba nguy hiểm nhất vì hậu quả vô hình: bài vẫn đạt điểm trong khi năng lực thật thui chột. Giải pháp không phải là tránh AI mà là đổi cách dùng, hướng AI vào việc luyện tập thay vì tạo sản phẩm thay mình. Cụ thể, em dùng AI để tạo thêm bộ câu hỏi ôn tập, đóng vai khách hàng hoặc người phản biện, hay giải thích lại những khái niệm còn vướng — tức những việc buộc em phải tự vận động trí óc, thay vì nhờ AI viết hộ đoạn văn hoàn chỉnh. Một cách tự kiểm đơn giản em tự đặt ra: sau khi hoàn thành bài với sự hỗ trợ của AI, nếu bỏ AI ra mà mình vẫn tự phân tích và làm lại được thì đó là hỗ trợ lành mạnh; nếu không, đó là dấu hiệu đã lệ thuộc. Về lâu dài, nhà trường cũng nên thiết kế lại một số bài đánh giá khó thay thế bằng AI như thuyết trình phản biện trực tiếp hoặc viết tại lớp.
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+        lessonLearned: 'Tìm hiểu các định hướng của ĐHQGHN, phân tích ranh giới giữa hỗ trợ hợp lý và gian lận học thuật, cùng việc thực hành khai báo AI Disclosure Statement chuẩn APA 7th đã giúp em định hình rõ trách nhiệm của một sinh viên trong kỷ nguyên AI. Em rút ra nguyên tắc cốt lõi "AI là trợ lý, không phải người làm thay": luôn tự hình thành lập luận trước, kiểm chứng đa nguồn để tránh ảo giác thông tin (Hallucination), bảo mật dữ liệu và minh bạch khi trích dẫn.',
+        evidences: [
+          { src: 'assets/images/bt6_infographic.jpg', caption: 'Sản phẩm cuối cùng: Infographic "Sử dụng AI có trách nhiệm trong học thuật"' }
+        ]
+      }
+    ];
+
+    const BT2_SOURCES = [
+      { id: 1, author: 'Nguyen, Q. T. T., Ho, L. T. H. và Nguyen, D. T.', year: 2023, type: 'Bài báo khoa học', trust: 'Rất cao', note: 'Panel 32 ngân hàng (2010–2021), fixed-effects; số hóa giảm CIR, tăng thu nhập ngoài lãi.' },
+      { id: 2, author: 'Bui, T. H. và Duong, Y. T.', year: 2025, type: 'Bài báo khoa học', trust: 'Rất cao', note: 'Phân tích văn bản báo cáo thường niên và GMM trên 18 ngân hàng (2015–2022).' },
+      { id: 3, author: 'Nguyen, Y. T. H., Le, M. H. và Bui, H. T. T.', year: 2026, type: 'Bài báo khoa học', trust: 'Rất cao', note: 'Panel 28 ngân hàng (2012–2024), FGLS; phân tích vai trò điều tiết của quy mô và sở hữu nhà nước.' },
+      { id: 4, author: 'Phan Huy, T., Nguyen Ngoc Nhu, Y. et al.', year: 2024, type: 'Bài báo khoa học', trust: 'Cao', note: 'Phân tách 3 chiều chiến lược – kinh doanh – quản trị; nhấn mạnh chiến lược số.' },
+      { id: 5, author: 'Ha, M. S. và Nguyen, T. L.', year: 2022, type: 'Chương sách chuyên khảo', trust: 'Cao', note: 'Tổng quan thực tiễn và thách thức chuyển đổi số ngân hàng trong bối cảnh smart city.' },
+      { id: 6, author: 'Le, T. D. Q., Ngo, T., Ho, T. H. và Nguyen, D. T.', year: 2022, type: 'Bài báo khoa học', trust: 'Rất cao', note: 'Phương pháp BCQR kết hợp DEA; xác nhận ICT nâng cao hiệu quả vận hành.' },
+      { id: 7, author: 'Trieu, T. N. M. et al.', year: 2025, type: 'Bài báo khoa học', trust: 'Cao', note: 'Textual analysis trên báo cáo thường niên 2012–2022 liên hệ mức độ số hóa với hiệu quả.' },
+      { id: 8, author: 'Ngân hàng Nhà nước Việt Nam', year: 2021, type: 'Tài liệu chính sách', trust: 'Cao', note: 'Quyết định 810/QĐ-NHNN phê duyệt Kế hoạch chuyển đổi số ngành Ngân hàng đến 2025.' },
+      { id: 9, author: 'Ngân hàng Nhà nước Việt Nam', year: 2025, type: 'Tài liệu chính sách', trust: 'Cao', note: 'Quyết định 3579/QĐ-NHNN phê duyệt Chiến lược chuyển đổi số ngành Ngân hàng đến 2030.' },
+      { id: 10, author: 'Deloitte', year: 2024, type: 'Báo cáo chuyên ngành', trust: 'Cao', note: 'Digital Banking Maturity 2024 — benchmark toàn cầu kèm dữ liệu Việt Nam.' },
+      { id: 11, author: 'Nguyen, H. T., Nguyen, G. H. và Tran, Y. T. H.', year: 2025, type: 'Bài báo khoa học', trust: 'Cao', note: 'Kết hợp định lượng – định tính về hiệu quả vận hành ngân hàng thương mại Việt Nam.' },
+      { id: 12, author: 'World Bank', year: 2023, type: 'Nguồn mở quốc tế', trust: 'Cao', note: 'Digital Economy Report / đánh giá tài chính số Việt Nam và bối cảnh thể chế.' }
+    ];
+
+    function renderProjectCards() {
+      const container = document.getElementById('project-cards-container');
+      container.innerHTML = PROJECTS.map(p => `
+        <article onclick="openProject(${p.id})" class="reveal card-lift cookie-note-circle relative overflow-hidden cursor-pointer w-full max-w-[315px] aspect-square rounded-full ${p.cardBg} border-2 border-dashed border-choco/25 p-7 flex flex-col items-center justify-center text-center">
+          <!-- Faded Cookie Background Image -->
+          <img src="${p.cookieImg}" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-85 scale-105 saturate-125" />
+          <div class="pointer-events-none absolute inset-0 cookie-scrim"></div>
+          <div class="relative z-10 space-y-2">
+            <span class="inline-block text-xs sm:text-sm font-bold text-choco bg-white/90 px-3.5 py-0.5 rounded-full">
+              ${p.code}
+            </span>
+            <h3 class="font-editorial text-xl sm:text-2xl font-bold text-choco leading-snug">
+              ${p.title}
+            </h3>
+            <p class="text-sm font-semibold text-ink/90 leading-snug line-clamp-3">
+              ${p.shortDesc}
+            </p>
+            <div class="pt-1 inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-choco underline underline-offset-4">
+              <span>Xem chi tiết</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      lucide.createIcons();
+      observeReveals();
+    }
+
+    function openProject(id) {
+      const p = PROJECTS.find(item => item.id === id);
+      if (!p) return;
+
+      const switcher = PROJECTS.map(item => `
+        <button type="button" onclick="openProject(${item.id})"
+          class="w-9 h-9 rounded-full text-xs font-bold transition border ${item.id === id ? 'bg-choco text-butter border-choco shadow-sm' : 'bg-white text-choco border-choco/15 hover:bg-butter'}">
+          0${item.id}
+        </button>
+      `).join('');
+
+      const stepsHtml = p.steps.map(s => `
+        <details open class="rounded-xl bg-creamBg border border-choco/10 p-4 group">
+          <summary class="cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm font-bold text-choco">
+            <span>${s.num} — Bước thực hiện</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-muted group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <p class="mt-2 text-xs sm:text-sm font-medium text-ink/90 leading-relaxed">${s.text}</p>
+        </details>
+      `).join('');
+
+      const highlightsHtml = p.highlights.map(h => `
+        <div class="rounded-xl bg-butter/70 border border-choco/10 p-4 space-y-1">
+          <p class="text-xs font-bold text-chocoSoft">${h.label}</p>
+          <p class="text-xs sm:text-sm font-medium text-ink leading-relaxed">${h.text}</p>
+        </div>
+      `).join('');
+
+      const evidenceHtml = p.evidences.length > 0 ? `
+        <div class="space-y-3">
+          <h4 class="font-editorial text-base font-bold text-choco">Ảnh minh chứng (${p.evidences.length})</h4>
+          <div class="grid sm:grid-cols-2 gap-4">
+            ${p.evidences.map(ev => `
+              <figure class="rounded-xl bg-creamBg border border-choco/10 p-3 space-y-2">
+                <div class="rounded-lg overflow-hidden bg-white border border-choco/5 flex items-center justify-center max-h-64">
+                  <img src="${ev.src}" alt="${ev.caption}" onclick="openLightbox('${ev.src}', '${ev.caption.replace(/'/g, "\\'")}')" class="evidence-img max-w-full max-h-64 object-contain" />
+                </div>
+                <figcaption class="text-xs font-medium text-muted leading-snug px-0.5">${ev.caption} <span>(Nhấn để phóng to)</span></figcaption>
+              </figure>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      const detailContainer = document.getElementById('view-project-detail');
+      detailContainer.innerHTML = `
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onclick="navigateTo('projects')" class="inline-flex items-center gap-1.5 text-sm font-bold text-choco hover:underline">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span>Quay lại Những trang kiến thức</span>
+            </button>
+            <div class="flex items-center gap-1.5">${switcher}</div>
+          </div>
+
+          <!-- Split 2-Column Editorial Layout -->
+          <div class="grid lg:grid-cols-12 rounded-3xl overflow-hidden border border-choco/15 shadow-sm bg-white">
+            <!-- Left Tinted Panel -->
+            <div class="lg:col-span-4 ${p.leftBg} p-7 sm:p-9 flex flex-col justify-between gap-8 border-b lg:border-b-0 lg:border-r border-choco/10">
+              <div class="space-y-4">
+                <p class="text-xs sm:text-sm font-bold text-muted">${p.moduleLabel}</p>
+                <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-choco leading-tight">
+                  Bài ${p.id} – ${p.title}
+                </h1>
+                <p class="text-sm font-medium text-ink/85 leading-relaxed">${p.shortDesc}</p>
+              </div>
+
+              <div class="flex items-center justify-between pt-4">
+                <div class="w-24 h-24 rounded-full bg-white stamp-circle flex flex-col items-center justify-center p-2">
+                  <img src="${p.cookieImg}" alt="Bánh quy ${p.code}" class="w-full h-full object-cover rounded-full" />
+                </div>
+                <div class="flex flex-col gap-2 text-right">
+                  ${p.id < 6 ? `<button type="button" onclick="openProject(${p.id + 1})" class="text-xs sm:text-sm font-bold bg-choco text-butter px-4 py-2 rounded-full hover:bg-chocoSoft transition">Bài ${p.id + 1} →</button>` : ''}
+                  ${p.id > 1 ? `<button type="button" onclick="openProject(${p.id - 1})" class="text-xs sm:text-sm font-semibold bg-white/90 text-choco px-4 py-1.5 rounded-full border border-choco/15 hover:bg-white transition">← Bài ${p.id - 1}</button>` : ''}
+                </div>
+              </div>
+            </div>
+
+            <!-- Right White Content Panel -->
+            <div class="lg:col-span-8 p-6 sm:p-9 space-y-6">
+              <div class="flex items-center justify-between border-b border-choco/10 pb-3">
+                <span class="text-xs sm:text-sm font-bold text-muted">Trang thực hành số 0${p.id}</span>
+                <span class="text-xs sm:text-sm font-bold text-choco">🍪 ${p.code}</span>
+              </div>
+
+              ${p.topicIntro ? `
+              <div class="rounded-2xl bg-butter/65 border border-choco/15 p-5 space-y-2">
+                <div class="flex items-center gap-2 text-choco">
+                  <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
+                  <h2 class="font-editorial text-lg sm:text-xl font-bold text-choco">Giới thiệu đề tài</h2>
+                </div>
+                <p class="text-sm font-medium text-ink/90 leading-relaxed">${p.topicIntro}</p>
+              </div>
+              ` : ''}
+
+              <div class="rounded-2xl bg-creamBg border border-choco/10 p-5 space-y-4">
+                <h2 class="font-editorial text-xl sm:text-2xl font-bold text-choco">Mục tiêu và kết quả</h2>
+                <div class="text-sm font-medium text-ink/90 leading-relaxed">
+                  <span class="font-bold text-muted mr-1.5">Mục tiêu:</span>
+                  ${p.goal}
+                </div>
+                <div class="grid sm:grid-cols-3 gap-3">${highlightsHtml}</div>
+                ${evidenceHtml}
+              </div>
+
+              ${p.extraHtml || ''}
+
+              <div class="space-y-3">
+                <h2 class="font-editorial text-xl sm:text-2xl font-bold text-choco">Quá trình thực hiện</h2>
+                <div class="grid sm:grid-cols-2 gap-3.5">${stepsHtml}</div>
+              </div>
+
+              <div class="rounded-2xl bg-butter/85 border border-choco/15 p-5 sm:p-6 space-y-2.5">
+                <div class="flex items-center gap-2 text-choco">
+                  <i data-lucide="sparkles" class="w-5 h-5 shrink-0"></i>
+                  <h2 class="font-editorial text-xl sm:text-2xl font-bold text-choco">Kết luận và bài học rút ra</h2>
+                </div>
+                <p class="text-sm sm:text-base font-medium text-ink/90 leading-relaxed">
+                  ${p.lessonLearned || ''}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      showSection('view-project-detail');
+      updateNavActive('projects');
+      if (id === 2) { filterSources('all'); renderBt2Accordion(); }
+      if (id === 3) renderBt3Interactive();
+      if (id === 4) renderBt4Interactive();
+      if (id === 5) selectBt5Stage(1);
+      if (id === 6) selectBt6Boundary('good');
+      lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterSources(level) {
+      const tbody = document.getElementById('bt2-sources-body');
+      if (!tbody) return;
+      const list = level === 'all' ? BT2_SOURCES : BT2_SOURCES.filter(s => s.trust === level);
+      tbody.innerHTML = list.map(s => `
+        <tr class="hover:bg-creamBg">
+          <td class="py-2.5 px-2 font-bold text-muted">${s.id}</td>
+          <td class="py-2.5 px-2 font-bold text-choco">${s.author}</td>
+          <td class="py-2.5 px-2 font-medium text-muted">${s.year}</td>
+          <td class="py-2.5 px-2 font-medium text-ink">${s.type}</td>
+          <td class="py-2.5 px-2">
+            <span class="inline-block px-2 py-0.5 rounded-full text-xs font-bold ${s.trust === 'Rất cao' ? 'bg-emerald-100 text-emerald-900' : 'bg-sky-100 text-sky-900'}">
+              ${s.trust === 'Rất cao' ? '⭐⭐⭐ Rất cao' : '⭐⭐ Cao'}
+            </span>
+          </td>
+          <td class="py-2.5 px-2 font-medium text-ink/85">${s.note}</td>
+        </tr>
+      `).join('');
+
+      document.querySelectorAll('.src-filter-btn').forEach(btn => {
+        const isSelected = btn.getAttribute('data-filter') === level;
+        btn.className = isSelected
+          ? 'src-filter-btn px-3 py-1 rounded-full bg-choco text-butter font-semibold'
+          : 'src-filter-btn px-3 py-1 rounded-full bg-white text-choco border border-choco/15 font-semibold';
+      });
+    }
+
+    const BT2_KWS = [
+      '"digital transformation" "bank performance" Vietnam',
+      '(ROA OR ROE OR CIR) AND "commercial banks" Vietnam',
+      'chuyển đổi số ngân hàng thương mại Việt Nam 2019..2026',
+      'digital banking efficiency GMM FGLS Vietnam'
+    ];
+    const BT2_OPS = [
+      { title: '"..." (Ngoặc kép)', desc: 'Tìm chính xác cụm từ khóa học thuật, loại bỏ kết quả rời rạc.', ex: '"digital transformation" "commercial banks"' },
+      { title: 'AND / OR', desc: 'Kết hợp nhiều chỉ số tài chính (ROA, ROE, CIR) hoặc từ đồng nghĩa (digitalization, ICT).', ex: '(ROA OR ROE OR CIR) AND "digital banking"' },
+      { title: 'site:', desc: 'Giới hạn tìm trong nguồn chính thống của Ngân hàng Nhà nước hoặc World Bank.', ex: 'site:sbv.gov.vn chuyển đổi số ngân hàng' },
+      { title: 'filetype:pdf', desc: 'Lọc trực tiếp báo cáo toàn văn và quyết định chính sách dạng PDF.', ex: 'filetype:pdf "chuyển đổi số ngành ngân hàng"' },
+      { title: '2019..2026', desc: 'Khoanh vùng dữ liệu nghiên cứu mới nhất trong giai đoạn 2019–2026.', ex: '"bank efficiency" Vietnam 2019..2026' },
+      { title: '- (Loại trừ)', desc: 'Loại bỏ các chủ đề nhiễu không thuộc phạm vi nghiên cứu như tiền mã hóa.', ex: '"bank efficiency" Vietnam -cryptocurrency' }
+    ];
+
+    function selectBt2Kw(btn, idx) {
+      const el = document.getElementById('bt2-kw-text');
+      if (el && BT2_KWS[idx]) el.textContent = BT2_KWS[idx];
+      document.querySelectorAll('.bt2-kw-btn').forEach(b => {
+        b.className = b === btn
+          ? 'bt2-kw-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-choco text-butter border border-choco transition'
+          : 'bt2-kw-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-choco border border-choco/15 hover:bg-butter transition';
+      });
+    }
+
+    function selectBt2Op(btn, idx) {
+      const op = BT2_OPS[idx];
+      if (!op) return;
+      const t = document.getElementById('bt2-op-title');
+      const d = document.getElementById('bt2-op-desc');
+      const e = document.getElementById('bt2-op-ex');
+      if (t) t.textContent = op.title;
+      if (d) d.textContent = op.desc;
+      if (e) e.textContent = op.ex;
+      document.querySelectorAll('.bt2-op-btn').forEach(b => {
+        b.className = b === btn
+          ? 'bt2-op-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-choco text-butter border border-choco transition'
+          : 'bt2-op-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-choco border border-choco/15 hover:bg-butter transition';
+      });
+    }
+
+    function renderBt2Accordion() {
+      const box = document.getElementById('bt2-accordion-list');
+      if (!box) return;
+      box.innerHTML = BT2_SOURCES.map((s, idx) => `
+        <details ${idx === 0 ? 'open' : ''} class="rounded-xl bg-white border border-choco/10 p-3.5 group">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-choco">
+            <span>${s.id}. ${s.author} (${s.year})</span>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${s.trust === 'Rất cao' ? 'bg-emerald-100 text-emerald-900' : 'bg-sky-100 text-sky-900'}">${s.trust}</span>
+          </summary>
+          <div class="mt-2 pt-2 border-t border-choco/10 text-xs sm:text-sm text-ink/85 space-y-1">
+            <p><strong>Loại tài liệu:</strong> ${s.type}</p>
+            <p><strong>Thẩm định:</strong> ${s.note}</p>
+          </div>
+        </details>
+      `).join('');
+    }
+
+    const BT3_CLEAR = [
+      { key: 'C · Context: Bối cảnh', desc: 'Cung cấp ngữ cảnh môn Quản trị Thương hiệu và ngành F&B/Bán lẻ Việt Nam (Mixue, Gong Cha, Highlands, Vinamilk) để AI không trả lời chung chung.' },
+      { key: 'L · Role: Vai trò', desc: 'Gán vai trò giảng viên ngành Quản trị Thương hiệu hoặc chuyên gia nghiên cứu thị trường để AI sử dụng đúng thuật ngữ học thuật và góc nhìn chuyên môn.' },
+      { key: 'E · Explicit instruction: Chỉ dẫn tường minh', desc: 'Nêu rõ số lượng, cấu trúc mục, giới hạn số từ (ví dụ 200–240 từ) và ma trận câu hỏi (40% dễ – 40% trung bình – 20% nâng cao).' },
+      { key: 'A · Audience: Đối tượng', desc: 'Xác định người đọc là sinh viên năm nhất ngành Quản trị Thương hiệu để điều chỉnh ngôn ngữ dễ hiểu, có ví dụ thực tế Việt Nam và takeaway.' },
+      { key: 'R · Refine: Tinh chỉnh', desc: 'Tinh chỉnh lặp lại qua 3 cấp độ: Cơ bản → Cải tiến → Nâng cao (Role + Chain-of-Thought) dựa trên phản hồi thực tế của AI.' }
+    ];
+
+    const BT3_INTERACTIVE = {
+      1: [
+        {
+          badge: 'Prompt cơ bản',
+          badgeClass: 'bg-choco/10 text-choco',
+          preview: '"Tóm tắt mô hình SERVQUAL và ứng dụng trong F&B."',
+          prompt: '"Tóm tắt mô hình SERVQUAL và ứng dụng trong F&B."',
+          theoryTitle: 'Phản hồi của AI (Prompt cơ bản)',
+          theoryHtml: '<p><strong>Đặc điểm đầu ra:</strong> AI trả lời rất ngắn, chỉ liệt kê tên 5 thành phần của SERVQUAL (Tin cậy, Đáp ứng, Đảm bảo, Đồng cảm, Phương tiện hữu hình) kèm 1–2 câu ứng dụng chung chung, thiếu cấu trúc rõ ràng và chưa có thương hiệu cụ thể tại Việt Nam.</p><p class="mt-1.5"><strong>Nhận xét:</strong> Phù hợp để tra nhanh khái niệm, nhưng chưa đủ chiều sâu cho bài học Quản trị Thương hiệu.</p>',
+          img: 'assets/images/bt3_1.jpg',
+          imgCaption: 'Minh chứng Tác vụ 1 — Kết quả Prompt cơ bản cho mô hình SERVQUAL'
+        },
+        {
+          badge: 'Prompt cải tiến',
+          badgeClass: 'bg-sky-200/80 text-sky-900',
+          preview: '"Tóm tắt trong 180–220 từ theo 4 mục cố định kèm ví dụ F&B."',
+          prompt: '"Hãy tóm tắt mô hình SERVQUAL trong khoảng 180–220 từ theo 4 mục: Khái niệm, 5 thành phần RATER, Ý nghĩa và Ví dụ ngành F&B."',
+          theoryTitle: 'Phản hồi của AI (Prompt cải tiến)',
+          theoryHtml: '<p><strong>Đặc điểm đầu ra:</strong> Đầu ra đã được tổ chức mạch lạc theo đúng 4 mục yêu cầu và kiểm soát độ dài vừa phải để ghi chép.</p><p class="mt-1.5"><strong>Hạn chế còn lại:</strong> Ví dụ ngành F&B vẫn mang tính khái quát ("một quán cà phê sạch sẽ, phục vụ nhanh"), chưa gắn với các chuỗi đồ uống quen thuộc với sinh viên Việt Nam.</p>',
+          img: 'assets/images/bt3_2.jpg',
+          imgCaption: 'Minh chứng Tác vụ 1 — Kết quả Prompt cải tiến có cấu trúc 4 phần'
+        },
+        {
+          badge: 'Prompt nâng cao',
+          badgeClass: 'bg-emerald-200/80 text-emerald-900',
+          preview: '"Bạn là giảng viên Brand Management... Suy nghĩ 4 bước (CoT), 200–240 từ, ví dụ Mixue/Gong Cha/Highlands."',
+          prompt: '"Bạn là giảng viên môn Quản trị Thương hiệu. Hãy suy nghĩ từng bước (Chain-of-Thought) qua 4 bước để tóm tắt mô hình SERVQUAL trong 200–240 từ cho sinh viên năm nhất, giải thích rõ 5 thành phần RATER và lấy ví dụ thực tế từ Mixue, Gong Cha và Highlands Coffee."',
+          theoryTitle: 'Phản hồi của AI (Prompt nâng cao — Role + CoT)',
+          theoryHtml: '<p><strong>Đặc điểm đầu ra:</strong> AI đóng vai giảng viên nên diễn giải chính xác bản chất đo lường khoảng cách kỳ vọng – cảm nhận (Expectation vs. Perception) và phân tích sắc nét 5 yếu tố RATER.</p><p class="mt-1.5"><strong>Ví dụ thực tiễn nổi bật:</strong> <em>Highlands Coffee</em> (Phương tiện hữu hình &amp; sự đồng nhất không gian), <em>Gong Cha</em> (Độ tin cậy &amp; tùy chỉnh topping chính xác), <em>Mixue</em> (Sự đáp ứng nhanh &amp; giá trị cảm nhận phù hợp sinh viên).</p>',
+          img: 'assets/images/bt3_3.jpg',
+          imgCaption: 'Minh chứng Tác vụ 1 — Kết quả Prompt nâng cao (Role + CoT + ví dụ F&B VN)'
+        }
+      ],
+      2: [
+        {
+          badge: 'Prompt cơ bản',
+          badgeClass: 'bg-choco/10 text-choco',
+          preview: '"Giải thích Brand Equity của Aaker."',
+          prompt: '"Giải thích Brand Equity của Aaker."',
+          theoryTitle: 'Phản hồi của AI (Prompt cơ bản)',
+          theoryHtml: '<p><strong>Đặc điểm đầu ra:</strong> AI đưa ra định nghĩa học thuật thuần túy theo sách giáo khoa, liệt kê các thành phần của tài sản thương hiệu nhưng dùng nhiều thuật ngữ trừu tượng, khó hình dung khi ôn tập.</p>'
+        },
+        {
+          badge: 'Prompt cải tiến',
+          badgeClass: 'bg-sky-200/80 text-sky-900',
+          preview: '"Giải thích Brand Equity (Aaker 1991) kèm ví dụ thương hiệu Việt Nam."',
+          prompt: '"Hãy giải thích khái niệm Brand Equity theo mô hình David Aaker (1991) bằng ngôn ngữ dễ hiểu cho sinh viên năm nhất, kèm ví dụ một thương hiệu Việt Nam."',
+          theoryTitle: 'Phản hồi của AI (Prompt cải tiến)',
+          theoryHtml: '<p><strong>Đặc điểm đầu ra:</strong> Trình bày rõ 4 trụ cột chính (Nhận biết thương hiệu, Trung thành thương hiệu, Chất lượng cảm nhận, Liên tưởng thương hiệu) bằng ngôn ngữ thân thiện hơn, có gắn ví dụ Việt Nam nhưng thiếu phần tổng kết ứng dụng cho người làm thương hiệu.</p>'
+        },
+        {
+          badge: 'Prompt nâng cao',
+          badgeClass: 'bg-emerald-200/80 text-emerald-900',
+          preview: '"Là giảng viên Quản trị Thương hiệu, phân tích Aaker (1991) qua Vinamilk & Mixue, chốt takeaway thực tiễn."',
+          prompt: '"Là giảng viên Quản trị Thương hiệu, hãy giải thích mô hình Brand Equity của Aaker (1991) theo từng bước, đối chiếu cách xây dựng tài sản thương hiệu giữa Vinamilk (chất lượng &amp; độ tin cậy lâu đời) và Mixue (độ phủ nhận biết &amp; liên tưởng giá rẻ dễ tiếp cận), cuối cùng chốt 3 takeaway thực tiễn cho sinh viên."',
+          theoryTitle: 'Phản hồi của AI (Prompt nâng cao — Role + CoT)',
+          theoryHtml: '<p><strong>Đặc điểm đầu ra:</strong> Rất mạch lạc và có chiều sâu chiến lược. AI không chỉ giải thích 4 trụ cột Aaker mà còn đối chiếu trực quan 2 hướng đi thương hiệu khác nhau giữa <strong>Vinamilk</strong> và <strong>Mixue</strong>, kèm 3 bài học thực tiễn dễ nhớ khi làm bài tập nhóm.</p>'
+        }
+      ],
+      3: [
+        {
+          badge: 'Prompt cơ bản',
+          badgeClass: 'bg-choco/10 text-choco',
+          preview: '"Tạo câu hỏi ôn tập ngành F&B."',
+          prompt: '"Tạo câu hỏi ôn tập ngành F&B."',
+          theoryTitle: 'Phản hồi của AI (Prompt cơ bản)',
+          theoryHtml: '<p><strong>Đặc điểm đầu ra:</strong> AI tự sinh các câu hỏi chung chung, phần lớn ở mức độ nhớ lại đơn giản, không có đáp án gợi ý hay phân tầng mức độ nhận thức.</p>',
+          img: 'assets/images/bt3_4.jpg',
+          imgCaption: 'Minh chứng Tác vụ 3 — Bộ câu hỏi ôn tập từ Prompt cơ bản'
+        },
+        {
+          badge: 'Prompt cải tiến',
+          badgeClass: 'bg-sky-200/80 text-sky-900',
+          preview: '"Tạo 10 câu hỏi trắc nghiệm và tự luận về F&B có đáp án."',
+          prompt: '"Hãy tạo 10 câu hỏi ôn tập (gồm trắc nghiệm và tự luận) về quản trị thương hiệu ngành F&B kèm đáp án tham khảo."',
+          theoryTitle: 'Phản hồi của AI (Prompt cải tiến)',
+          theoryHtml: '<p><strong>Đặc điểm đầu ra:</strong> Có đủ 10 câu hỏi chia thành trắc nghiệm và tự luận kèm đáp án ngắn gọn, nhưng tỷ lệ câu dễ – khó chưa cân đối theo chuẩn đề kiểm tra môn học.</p>',
+          img: 'assets/images/bt3_5.jpg',
+          imgCaption: 'Minh chứng Tác vụ 3 — Bộ 10 câu hỏi phân loại từ Prompt cải tiến'
+        },
+        {
+          badge: 'Prompt nâng cao',
+          badgeClass: 'bg-emerald-200/80 text-emerald-900',
+          preview: '"Tạo bộ 12 câu hỏi ôn tập (40% dễ – 40% trung bình – 20% nâng cao) kèm giải thích và gợi ý đáp án."',
+          prompt: '"Đóng vai giảng viên ra đề thi môn Quản trị Thương hiệu. Tạo bộ 12 câu hỏi ôn tập ngành F&B theo ma trận: 40% Dễ (nhớ khái niệm), 40% Trung bình (hiểu và áp dụng), 20% Nâng cao (phân tích tình huống). Mỗi câu kèm đáp án đúng và giải thích ngắn vì sao các phương án nhiễu lại sai."',
+          theoryTitle: 'Phản hồi của AI (Prompt nâng cao — Role + Structured Output)',
+          theoryHtml: '<p><strong>Đặc điểm đầu ra:</strong> Chuẩn ma trận đề ôn tập 12 câu (5 dễ, 5 trung bình, 2 nâng cao). Phần giải thích chỉ rõ bẫy tư duy ở từng đáp án nhiễu, giúp sinh viên tự kiểm tra lỗ hổng kiến thức rất hiệu quả.</p>',
+          img: 'assets/images/bt3_6.jpg',
+          imgCaption: 'Minh chứng Tác vụ 3 — Bộ 12 câu hỏi ôn tập chuyên sâu (40/40/20) từ Prompt nâng cao'
+        }
+      ]
+    };
+
+    const BT4_RULES = [
+      { key: '1. Giao tiếp đồng bộ (Messenger)', desc: 'Lập nhóm chat riêng, dùng Poll biểu quyết khung giờ họp cố định 21h30–22h30 và ghim thông báo phân công ngay đầu nhóm để không ai bỏ sót deadline.' },
+      { key: '2. Đồng biên tập minh bạch (Google Docs)', desc: 'Chia ranh giới từng mục theo tên thành viên; em phụ trách trực tiếp phần "So sánh định vị thương hiệu của 3 thương hiệu". Khi góp ý bài bạn khác bắt buộc dùng Suggesting hoặc Comment.' },
+      { key: '3. Lưu trữ chuẩn 2 cấp (Google Drive)', desc: 'Tổ chức 3 thư mục rõ ràng (01_DeCuong, 02_TaiLieu_KhaoSat, 03_BanThao_NoiDung) và đặt tên tệp theo quy ước [MãNhóm]_[TênĐầuViệc]_[Ngày].' },
+      { key: '4. Minh bạch đóng góp & phân quyền', desc: 'Cấp quyền Editor cho 6 thành viên trong nhóm, Viewer cho liên kết chia sẻ, đồng thời theo dõi Version History chứng minh hoàn thành 100% (5/5 đầu việc cá nhân).' }
+    ];
+
+    const BT4_TOOLS_ACC = [
+      {
+        badge: '💬 Messenger',
+        badgeClass: 'bg-sky-200/80 text-sky-900',
+        title: 'Giao tiếp nhanh, chốt Poll & cập nhật tiến độ',
+        theoryHtml: `
+          <ul class="space-y-1.5 list-disc pl-5 text-ink/85">
+            <li><strong>Chốt đề tài &amp; giờ họp bằng Poll:</strong> Nhóm tạo bình chọn chọn 3 chuỗi cửa hàng tiện lợi (<em>Circle K, GS25, 7-Eleven</em>) và thống nhất khung giờ họp tối <strong>21h30–22h30</strong>.</li>
+            <li><strong>Phân công &amp; ghim nhiệm vụ:</strong> Ghim rõ đầu việc, người phụ trách và deadline từng chặng ngay trên nhóm chat.</li>
+            <li><strong>Cập nhật định kỳ:</strong> Báo cáo tiến độ tối thiểu 3 lần/tuần và trao đổi tháo gỡ vướng mắc kịp thời.</li>
+          </ul>
+        `,
+        imgs: [
+          { src: 'assets/images/bt4_1.jpg', caption: 'Hình 1: Thiết lập nhóm và tạo Poll chọn thương hiệu trên Messenger' },
+          { src: 'assets/images/bt4_2.jpg', caption: 'Hình 2: Phân công nhiệm vụ cá nhân kèm deadline rõ ràng trên Messenger' },
+          { src: 'assets/images/bt4_6.jpg', caption: 'Hình 8: Cập nhật tiến độ công việc định kỳ trên Messenger' },
+          { src: 'assets/images/bt4_7.jpg', caption: 'Hình 9: Tương tác, thảo luận và hỗ trợ các thành viên trong nhóm' }
+        ]
+      },
+      {
+        badge: '📄 Google Docs',
+        badgeClass: 'bg-emerald-200/80 text-emerald-900',
+        title: 'Đồng biên tập, Suggesting/Comment & Version History',
+        theoryHtml: `
+          <ul class="space-y-1.5 list-disc pl-5 text-ink/85">
+            <li><strong>Phụ trách chuyên môn:</strong> Em trực tiếp biên soạn phần <em>"So sánh định vị thương hiệu của 3 thương hiệu"</em> (Circle K, GS25, 7-Eleven) với đầy đủ luận điểm và bảng đối chiếu.</li>
+            <li><strong>Quy tắc phản biện:</strong> Bắt buộc bật chế độ <strong>Suggesting</strong> và <strong>Comment</strong> khi góp ý, không xóa đè nội dung của thành viên khác.</li>
+            <li><strong>Đối soát đóng góp:</strong> Dùng <strong>Version History</strong> để theo dõi lịch sử chỉnh sửa, xác nhận hoàn thành 5/5 đầu việc cá nhân.</li>
+          </ul>
+        `,
+        imgs: [
+          { src: 'assets/images/bt4_3.jpg', caption: 'Hình 3–4: Nội dung trực tiếp biên soạn và Version History trên Google Docs' },
+          { src: 'assets/images/bt4_4.jpg', caption: 'Hình 5–6: Bình luận góp ý trên Docs và cấu trúc thư mục Drive' }
+        ]
+      },
+      {
+        badge: '📁 Google Drive',
+        badgeClass: 'bg-amber-200/80 text-amber-900',
+        title: 'Cây thư mục 2 cấp, đặt tên chuẩn & phân quyền',
+        theoryHtml: `
+          <ul class="space-y-1.5 list-disc pl-5 text-ink/85">
+            <li><strong>Tổ chức cây thư mục 2 cấp:</strong> Phân tách rõ <code class="bg-creamBg px-1.5 py-0.5 rounded">01_DeCuong</code>, <code class="bg-creamBg px-1.5 py-0.5 rounded">02_TaiLieu_KhaoSat</code>, <code class="bg-creamBg px-1.5 py-0.5 rounded">03_BanThao_NoiDung</code>.</li>
+            <li><strong>Chuẩn hóa đặt tên:</strong> Mọi tệp đều tuân theo cấu trúc <code class="bg-creamBg px-1.5 py-0.5 rounded">[MãNhóm]_[TênĐầuViệc]_[Ngày]</code> để tránh ghi đè hoặc thất lạc bản cuối.</li>
+            <li><strong>Phân quyền hợp lý:</strong> Quyền <strong>Editor</strong> cho 6 thành viên nhóm và quyền <strong>Viewer</strong> cho liên kết nộp bài/chia sẻ ngoài.</li>
+          </ul>
+        `,
+        imgs: [
+          { src: 'assets/images/bt4_5.jpg', caption: 'Hình 7: Phân quyền Editor cho thành viên nhóm và Viewer cho liên kết chia sẻ' }
+        ]
+      }
+    ];
+
+    const BT4_CHALLENGES = [
+      { key: '1. Lệch lịch học giữa 6 thành viên', desc: 'Dùng Poll trên Messenger biểu quyết khung giờ cố định 21h30–22h30 và ghim biên bản phân công ngay đầu nhóm chat để không ai bỏ sót deadline.' },
+      { key: '2. Xung đột chỉnh sửa trên Google Docs', desc: 'Chia ranh giới mục rõ ràng theo tên từng thành viên, bắt buộc dùng chế độ Suggesting / Comment khi góp ý bài của bạn khác và kiểm tra Version History.' },
+      { key: '3. Đặt tên và lưu trữ file tùy tiện', desc: 'Chuẩn hóa cú pháp [MãNhóm]_[TênĐầuViệc]_[Ngày] trong cây thư mục 2 cấp và gom bản nháp cũ vào thư mục lưu trữ riêng.' }
+    ];
+
+    function toggleAccItem(btn) {
+      const panel = btn.nextElementSibling;
+      const icon = btn.querySelector('.acc-plus');
+      if (!panel) return;
+      const isOpen = !panel.classList.contains('hidden');
+      if (isOpen) {
+        panel.classList.add('hidden');
+        btn.classList.remove('ring-2', 'ring-choco/25', 'bg-butter/60');
+        btn.classList.add('bg-white');
+        if (icon) {
+          icon.textContent = '+';
+          icon.classList.remove('bg-choco', 'text-butter');
+          icon.classList.add('bg-choco/10', 'text-choco');
+        }
+      } else {
+        panel.classList.remove('hidden');
+        btn.classList.add('ring-2', 'ring-choco/25', 'bg-butter/60');
+        btn.classList.remove('bg-white');
+        if (icon) {
+          icon.textContent = '−';
+          icon.classList.add('bg-choco', 'text-butter');
+          icon.classList.remove('bg-choco/10', 'text-choco');
+        }
+      }
+    }
+
+    function renderBt3Interactive() {
+      const clearBox = document.getElementById('bt3-clear-list');
+      if (clearBox) {
+        clearBox.innerHTML = BT3_CLEAR.map((item, idx) => `
+          <div class="rounded-xl overflow-hidden border border-choco/15 bg-white">
+            <button type="button" onclick="toggleAccItem(this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left ${idx === 0 ? 'bg-butter/60 ring-2 ring-choco/25' : 'bg-white'} hover:bg-butter/40 transition">
+              <span class="text-xs sm:text-sm font-bold text-choco">${item.key}</span>
+              <span class="acc-plus shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold ${idx === 0 ? 'bg-choco text-butter' : 'bg-choco/10 text-choco'}">${idx === 0 ? '−' : '+'}</span>
+            </button>
+            <div class="${idx === 0 ? '' : 'hidden'} px-4 py-3 border-t border-choco/10 text-xs sm:text-sm text-ink/85 font-medium leading-relaxed bg-white">
+              ${item.desc}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      [1, 2, 3].forEach(tNum => {
+        const box = document.getElementById(`bt3-task${tNum}-list`);
+        if (!box || !BT3_INTERACTIVE[tNum]) return;
+        box.innerHTML = BT3_INTERACTIVE[tNum].map((item, idx) => `
+          <div class="rounded-xl overflow-hidden border border-choco/15 bg-white">
+            <button type="button" onclick="toggleAccItem(this)" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-left ${idx === 0 && tNum === 1 ? 'bg-butter/60 ring-2 ring-choco/25' : 'bg-white'} hover:bg-butter/40 transition">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold ${item.badgeClass}">${item.badge}</span>
+                <span class="text-xs sm:text-sm italic text-ink/80 truncate">${item.preview}</span>
+              </div>
+              <span class="acc-plus shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold ${idx === 0 && tNum === 1 ? 'bg-choco text-butter' : 'bg-choco/10 text-choco'}">${idx === 0 && tNum === 1 ? '−' : '+'}</span>
+            </button>
+            <div class="${idx === 0 && tNum === 1 ? '' : 'hidden'} p-4 border-t border-choco/10 space-y-3 bg-white text-xs sm:text-sm">
+              <p class="italic text-choco font-medium bg-creamBg/80 rounded-lg p-3 border border-choco/10">${item.prompt}</p>
+              <div class="rounded-lg bg-mintCream/50 border border-choco/10 p-3.5 space-y-1 text-ink/90 leading-relaxed">
+                <p class="font-bold text-choco">${item.theoryTitle}</p>
+                ${item.theoryHtml}
+              </div>
+              ${item.img ? `
+                <figure class="rounded-xl overflow-hidden border border-choco/15 bg-creamBg cursor-zoom-in" onclick="openLightbox('${item.img}', '${item.imgCaption}')">
+                  <img src="${item.img}" alt="${item.imgCaption}" class="w-full max-h-[380px] object-contain bg-white p-2" />
+                  <figcaption class="px-3 py-2 text-xs font-semibold text-choco border-t border-choco/10 flex items-center justify-between gap-2">
+                    <span>${item.imgCaption}</span>
+                    <span class="shrink-0 text-[11px] text-muted">(Nhấn để phóng to)</span>
+                  </figcaption>
+                </figure>
+              ` : ''}
+            </div>
+          </div>
+        `).join('');
+      });
+    }
+
+    function renderBt4Interactive() {
+      const rulesBox = document.getElementById('bt4-rules-list');
+      if (rulesBox) {
+        rulesBox.innerHTML = BT4_RULES.map((item, idx) => `
+          <div class="rounded-xl overflow-hidden border border-choco/15 bg-white">
+            <button type="button" onclick="toggleAccItem(this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left ${idx === 0 ? 'bg-butter/60 ring-2 ring-choco/25' : 'bg-white'} hover:bg-butter/40 transition">
+              <span class="text-xs sm:text-sm font-bold text-choco">${item.key}</span>
+              <span class="acc-plus shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold ${idx === 0 ? 'bg-choco text-butter' : 'bg-choco/10 text-choco'}">${idx === 0 ? '−' : '+'}</span>
+            </button>
+            <div class="${idx === 0 ? '' : 'hidden'} px-4 py-3 border-t border-choco/10 text-xs sm:text-sm text-ink/85 font-medium leading-relaxed bg-white">
+              ${item.desc}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const toolsBox = document.getElementById('bt4-tools-acc-list');
+      if (toolsBox) {
+        toolsBox.innerHTML = BT4_TOOLS_ACC.map((item, idx) => `
+          <div class="rounded-xl overflow-hidden border border-choco/15 bg-white">
+            <button type="button" onclick="toggleAccItem(this)" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-left ${idx === 0 ? 'bg-butter/60 ring-2 ring-choco/25' : 'bg-white'} hover:bg-butter/40 transition">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold ${item.badgeClass}">${item.badge}</span>
+                <span class="text-xs sm:text-sm font-bold text-choco truncate">${item.title}</span>
+              </div>
+              <span class="acc-plus shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold ${idx === 0 ? 'bg-choco text-butter' : 'bg-choco/10 text-choco'}">${idx === 0 ? '−' : '+'}</span>
+            </button>
+            <div class="${idx === 0 ? '' : 'hidden'} p-4 border-t border-choco/10 space-y-3 bg-white text-xs sm:text-sm">
+              <div class="rounded-lg bg-creamBg/70 border border-choco/10 p-3.5 leading-relaxed">
+                ${item.theoryHtml}
+              </div>
+              <div class="grid sm:grid-cols-2 gap-3">
+                ${item.imgs.map(im => `
+                  <figure class="rounded-xl overflow-hidden border border-choco/15 bg-creamBg cursor-zoom-in" onclick="openLightbox('${im.src}', '${im.caption}')">
+                    <img src="${im.src}" alt="${im.caption}" class="w-full h-48 object-cover bg-white" />
+                    <figcaption class="px-3 py-2 text-xs font-semibold text-choco border-t border-choco/10">
+                      ${im.caption} <span class="text-[11px] text-muted">(Nhấn để phóng to)</span>
+                    </figcaption>
+                  </figure>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const chBox = document.getElementById('bt4-challenges-list');
+      if (chBox) {
+        chBox.innerHTML = BT4_CHALLENGES.map((item, idx) => `
+          <div class="rounded-xl overflow-hidden border border-choco/15 bg-white">
+            <button type="button" onclick="toggleAccItem(this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left ${idx === 0 ? 'bg-butter/60 ring-2 ring-choco/25' : 'bg-white'} hover:bg-butter/40 transition">
+              <span class="text-xs sm:text-sm font-bold text-choco">${item.key}</span>
+              <span class="acc-plus shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold ${idx === 0 ? 'bg-choco text-butter' : 'bg-choco/10 text-choco'}">${idx === 0 ? '−' : '+'}</span>
+            </button>
+            <div class="${idx === 0 ? '' : 'hidden'} px-4 py-3 border-t border-choco/10 text-xs sm:text-sm text-ink/85 font-medium leading-relaxed bg-white">
+              ${item.desc}
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    const BT5_STAGES = {
+      1: {
+        title: 'Bước 1: Google Gemini — Lên ý tưởng và cô đọng nội dung',
+        points: [
+          'Định hướng 5 nguyên tắc cốt lõi về sử dụng AI có trách nhiệm ở bậc đại học.',
+          'Tinh chỉnh Prompt để rút gọn nội dung sang tiếng Anh súc tích (< 4 từ tiêu đề, < 15 từ mô tả) kèm slogan "Use AI as a Co-pilot, not an Autopilot!".',
+          'Ưu điểm: Nhanh, logic tốt; Hạn chế: Cần tự kiểm tra ngữ điệu truyền thông cho sinh viên.'
+        ]
+      },
+      2: {
+        title: 'Bước 2: Gemini (Imagen) — Tạo hình minh họa vector đồng bộ',
+        points: [
+          'Mô tả phong cách flat vector hiện đại, tông xanh dương – tím hài hòa với chủ đề công nghệ học đường.',
+          'Chọn lọc bản tạo tốt nhất, cắt cúp và loại bỏ các chi tiết dư thừa trước khi đưa vào poster.',
+          'Ưu điểm: Tạo hình nhanh không dính bản quyền; Hạn chế: Phải chọn lọc kỹ để tránh lỗi chi tiết nhỏ.'
+        ]
+      },
+      3: {
+        title: 'Bước 3: Canva AI (Magic Design) — Hoàn thiện bố cục và hậu kỳ',
+        points: [
+          'Tham khảo gợi ý bố cục poster dọc từ Magic Design để phân vùng thông tin rõ ràng.',
+          'Chủ động tự chỉnh font sans-serif dễ đọc, tăng độ tương phản màu chữ và căn lề khoảng trắng.',
+          'Đúc kết mô hình sáng tạo 3 bước: Định hướng → Tương tác → Biên tập.'
+        ]
+      }
+    };
+
+    function selectBt5Stage(stage) {
+      const box = document.getElementById('bt5-stage-detail');
+      const data = BT5_STAGES[stage];
+      if (!box || !data) return;
+      box.innerHTML = `
+        <p class="font-bold text-choco">${data.title}</p>
+        <ul class="space-y-1.5 text-ink/85 font-medium list-disc pl-5">
+          ${data.points.map(i => `<li>${i}</li>`).join('')}
+        </ul>
+      `;
+      document.querySelectorAll('.bt5-stage-btn').forEach(btn => {
+        const active = Number(btn.getAttribute('data-stage')) === stage;
+        btn.className = active
+          ? 'bt5-stage-btn px-3 py-1 rounded-full bg-choco text-butter font-semibold'
+          : 'bt5-stage-btn px-3 py-1 rounded-full bg-white text-choco border border-choco/15 font-semibold';
+      });
+    }
+
+    const BT6_BOUNDARIES = {
+      good: {
+        title: '✅ Sử dụng AI hỗ trợ hợp lý (Được khuyến khích)',
+        items: [
+          'Dùng AI để gợi ý dàn ý, giải thích khái niệm khó hoặc phản biện lập luận sau khi tự suy nghĩ.',
+          'Kiểm tra lại ngữ pháp, chính tả và tinh chỉnh diễn đạt mạch lạc hơn.',
+          'Luôn kiểm chứng thông tin qua nguồn học thuật và khai báo minh bạch chuẩn APA 7th.'
+        ]
+      },
+      bad: {
+        title: '⚠️ Gian lận học thuật & Lạm dụng AI (Cần tuyệt đối tránh)',
+        items: [
+          'Sao chép nguyên văn bài làm do AI viết để nộp bài hoặc thi cử mà không qua tư duy cá nhân.',
+          'Tin tưởng tuyệt đối vào số liệu/trích dẫn do AI tạo ra mà không kiểm chứng (dễ dính ảo giác thông tin).',
+          'Đưa dữ liệu mật, đề thi hoặc thông tin cá nhân nhạy cảm lên công cụ AI công cộng.'
+        ]
+      }
+    };
+
+    function selectBt6Boundary(kind) {
+      const box = document.getElementById('bt6-boundary-box');
+      const data = BT6_BOUNDARIES[kind];
+      if (!box || !data) return;
+      box.innerHTML = `
+        <p class="font-bold text-choco">${data.title}</p>
+        <ul class="space-y-1.5 text-ink/85 font-medium list-disc pl-5">
+          ${data.items.map(i => `<li>${i}</li>`).join('')}
+        </ul>
+      `;
+      document.querySelectorAll('.bt6-bound-btn').forEach(btn => {
+        const active = btn.getAttribute('data-bound') === kind;
+        btn.className = active
+          ? 'bt6-bound-btn px-3 py-1 rounded-full bg-choco text-butter font-semibold'
+          : 'bt6-bound-btn px-3 py-1 rounded-full bg-white text-choco border border-choco/15 font-semibold';
+      });
+    }
+
+    let cookieThanksCount = 0;
+    function sendCookieThanks() {
+      cookieThanksCount += 1;
+      const toast = document.getElementById('thanks-toast');
+      if (toast) {
+        toast.textContent = `Cảm ơn bạn đã ghé thăm Portfolio của Bảo Hân! (${cookieThanksCount} chiếc bánh quy đã được gửi 🍪✨)`;
+        toast.classList.remove('hidden');
+      }
+    }
+
+    function showSection(sectionId) {
+      ['view-welcome', 'view-about', 'view-projects', 'view-project-detail', 'view-conclusion', 'view-thanks'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', id !== sectionId);
+      });
+    }
+
+    function updateNavActive(view) {
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-nav') === view);
+      });
+    }
+
+    function navigateTo(view) {
+      if (!hasEnteredPortfolio && view !== 'welcome') return;
+      if (view === 'welcome') {
+        showSection('view-welcome');
+        playBakeryDoorbell();
+      }
+      else if (view === 'about') showSection('view-about');
+      else if (view === 'projects') showSection('view-projects');
+      else if (view === 'conclusion') showSection('view-conclusion');
+      else if (view === 'thanks') {
+        showSection('view-thanks');
+        playBakeryDoorbell();
+        launchConfetti();
+      }
+      updateNavActive(view);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(observeReveals, 80);
+    }
+
+    let hasEnteredPortfolio = false;
+    let scWidget = null;
+    let bgmStarted = false;
+
+    function unlockNavigation() {
+      hasEnteredPortfolio = true;
+      ['nav-links-group', 'quick-project-links'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.remove('pointer-events-none', 'opacity-40', 'select-none');
+        }
+      });
+    }
+
+    let lofiTimer = null;
+    let lofiMasterGain = null;
+    let lofiFilter = null;
+    let lofiMode = 'intro'; // 'intro' on login screen -> 'chorus' immediately upon entering
+    let lofiStep = 0;
+    let scPlaying = false;
+
+    // 8-bar Bakery Lofi Progression (Fmaj7 -> G6 -> Em7 -> Am7 -> Dm7 -> G7 -> Cmaj7 -> C7)
+    const LOFI_CHORDS = [
+      [174.61, 220.00, 261.63, 329.63], // Fmaj7
+      [196.00, 246.94, 293.66, 329.63], // G6
+      [164.81, 196.00, 246.94, 293.66], // Em7
+      [220.00, 261.63, 329.63, 392.00], // Am7
+      [146.83, 174.61, 220.00, 261.63], // Dm7
+      [196.00, 246.94, 293.66, 349.23], // G7
+      [130.81, 164.81, 196.00, 246.94], // Cmaj7
+      [130.81, 164.81, 196.00, 233.08]  // C7 turnaround
+    ];
+    const LOFI_CHORUS = [
+      [659.25, 587.33, 523.25, 440.00, 523.25],
+      [587.33, 523.25, 493.88, 392.00, 440.00],
+      [523.25, 493.88, 440.00, 392.00, 493.88],
+      [440.00, 523.25, 587.33, 659.25, 587.33],
+      [698.46, 659.25, 587.33, 523.25, 440.00],
+      [587.33, 659.25, 698.46, 587.33, 493.88],
+      [523.25, 493.88, 523.25, 659.25, 783.99],
+      [659.25, 587.33, 523.25, 466.16, 440.00]
+    ];
+
+    function playLofiBar(modeOverride) {
+      if (scPlaying || !audioCtx || !lofiMasterGain || !lofiFilter) return;
+      const mode = modeOverride || lofiMode;
+      const now = audioCtx.currentTime;
+      const chord = LOFI_CHORDS[lofiStep % LOFI_CHORDS.length];
+
+      // Warm overlapping pad/electric-piano chords (2.4s tail on 2.2s bar = zero gap)
+      chord.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = idx % 2 === 0 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.02);
+        g.gain.setValueAtTime(0.001, now + idx * 0.02);
+        g.gain.linearRampToValueAtTime(mode === 'chorus' ? 0.14 : 0.10, now + idx * 0.02 + 0.10);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 2.40);
+        osc.connect(g);
+        g.connect(lofiFilter);
+        osc.start(now + idx * 0.02);
+        osc.stop(now + 2.45);
+      });
+
+      if (mode === 'chorus') {
+        // Soft warm bass root note
+        const bassOsc = audioCtx.createOscillator();
+        const bassG = audioCtx.createGain();
+        bassOsc.type = 'sine';
+        bassOsc.frequency.setValueAtTime(chord[0] / 2, now);
+        bassG.gain.setValueAtTime(0.001, now);
+        bassG.gain.linearRampToValueAtTime(0.16, now + 0.08);
+        bassG.gain.exponentialRampToValueAtTime(0.001, now + 2.25);
+        bassOsc.connect(bassG);
+        bassG.connect(lofiFilter);
+        bassOsc.start(now);
+        bassOsc.stop(now + 2.30);
+
+        const notes = LOFI_CHORUS[lofiStep % LOFI_CHORUS.length];
+        notes.forEach((mFreq, mIdx) => {
+          const offset = mIdx * 0.43;
+          const mOsc = audioCtx.createOscillator();
+          const mG = audioCtx.createGain();
+          mOsc.type = 'sine';
+          mOsc.frequency.setValueAtTime(mFreq, now + offset);
+          mG.gain.setValueAtTime(0.001, now + offset);
+          mG.gain.linearRampToValueAtTime(0.095, now + offset + 0.03);
+          mG.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.52);
+          mOsc.connect(mG);
+          mG.connect(lofiFilter);
+          mOsc.start(now + offset);
+          mOsc.stop(now + offset + 0.55);
+        });
+      }
+      lofiStep += 1;
+    }
+
+    function updateAutoplayHint() {
+      // Static student info line shown in place of autoplay hint
+    }
+
+    function ensureLofiRunning(targetMode, forcePlayNow = false) {
+      if (scPlaying) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+
+        if (!lofiMasterGain) {
+          lofiMasterGain = audioCtx.createGain();
+          lofiMasterGain.gain.setValueAtTime(0.085, audioCtx.currentTime);
+          lofiFilter = audioCtx.createBiquadFilter();
+          lofiFilter.type = 'lowpass';
+          lofiFilter.frequency.setValueAtTime(950, audioCtx.currentTime);
+          lofiFilter.connect(lofiMasterGain);
+          lofiMasterGain.connect(audioCtx.destination);
+        }
+
+        if (targetMode) lofiMode = targetMode;
+
+        const startLoop = () => {
+          updateAutoplayHint();
+          if (!lofiTimer) {
+            playLofiBar(lofiMode);
+            lofiTimer = setInterval(() => playLofiBar(), 2200);
+          } else if (forcePlayNow) {
+            playLofiBar(lofiMode);
+          }
+        };
+
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().then(() => {
+            startLoop();
+          }).catch(() => updateAutoplayHint());
+          updateAutoplayHint();
+        } else {
+          startLoop();
+        }
+      } catch (e) {}
+    }
+
+    function stopLofiBakeryBGM() {
+      if (lofiTimer) {
+        clearInterval(lofiTimer);
+        lofiTimer = null;
+      }
+      if (lofiMasterGain && audioCtx) {
+        try {
+          lofiMasterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
+        } catch (e) {}
+      }
+    }
+
+    function startBackgroundMusic() {
+      bgmStarted = true;
+      // Switch immediately into chorus with zero gap!
+      if (lofiTimer) {
+        clearInterval(lofiTimer);
+        lofiTimer = null;
+      }
+      ensureLofiRunning('chorus');
+
+      try {
+        const iframe = document.getElementById('sc-bgm-player');
+        if (iframe && window.SC && window.SC.Widget) {
+          if (!scWidget) scWidget = window.SC.Widget(iframe);
+          scWidget.bind(window.SC.Widget.Events.PLAY, () => {
+            scPlaying = true;
+            stopLofiBakeryBGM();
+            try { scWidget.seekTo(20000); } catch (e) {}
+          });
+          scWidget.setVolume(15);
+          scWidget.play();
+        }
+      } catch (e) {}
+    }
+
+    function enterPortfolio() {
+      unlockNavigation();
+      playBakeryDoorbell();
+      startBackgroundMusic();
+      navigateTo('about');
+      launchConfetti();
+    }
+
+    let confettiAnimId = null;
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      canvas.classList.remove('hidden');
+
+      const colors = ['#FFE89E', '#F7D7DF', '#CBE4FA', '#D7F0E3', '#E5DDFB', '#F5A9B8', '#FFD166', '#8C624C'];
+      const particles = [];
+      const count = 85;
+      for (let i = 0; i < count; i++) {
+        const fromLeft = i % 2 === 0;
+        const startX = fromLeft ? canvas.width * (0.15 + Math.random() * 0.25) : canvas.width * (0.6 + Math.random() * 0.25);
+        particles.push({
+          x: startX,
+          y: canvas.height * (0.28 + Math.random() * 0.2),
+          vx: (Math.random() - 0.5) * 11 + (fromLeft ? 2.2 : -2.2),
+          vy: -(Math.random() * 10 + 5),
+          size: Math.random() * 7 + 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.22,
+          isFlower: Math.random() > 0.45,
+          alpha: 1
+        });
+      }
+
+      const startTime = performance.now();
+      function frame(now) {
+        const elapsed = now - startTime;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        let alive = false;
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.26;
+          p.vx *= 0.99;
+          p.rot += p.vRot;
+          if (elapsed > 1700) {
+            p.alpha = Math.max(0, 1 - (elapsed - 1700) / 900);
+          }
+          if (p.alpha > 0.02 && p.y < canvas.height + 40) alive = true;
+
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+
+          if (p.isFlower) {
+            // 5-petal cute blossom
+            const r = p.size * 0.52;
+            for (let k = 0; k < 5; k++) {
+              ctx.rotate((Math.PI * 2) / 5);
+              ctx.beginPath();
+              ctx.ellipse(0, r * 0.75, r * 0.45, r * 0.7, 0, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.fillStyle = '#FFE89E';
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 0.35, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            // Confetti ribbon
+            ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+          }
+          ctx.restore();
+        }
+
+        if (alive && elapsed < 2700) {
+          confettiAnimId = requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          canvas.classList.add('hidden');
+          confettiAnimId = null;
+        }
+      }
+      confettiAnimId = requestAnimationFrame(frame);
+    }
+
+    function openLightbox(src, caption) {
+      const box = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeLightbox(e) {
+      if (e && e.target && e.target.id !== 'lightbox') return;
+      const box = document.getElementById('lightbox');
+      box.classList.add('hidden');
+      box.classList.remove('flex');
+    }
+
+    function observeReveals() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('visible'));
+        return;
+      }
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(el => {
+        if (!el.classList.contains('visible')) obs.observe(el);
+      });
+    }
+
+    // Cute Bubbly Bakery Chime Sound (Web Audio API, always active on tap)
+    let audioCtx = null;
+
+    function playCookieTap(isSoft = false) {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        // Note 1: cute warm bubble pop (D5 / E5)
+        const o1 = audioCtx.createOscillator();
+        const g1 = audioCtx.createGain();
+        o1.type = 'sine';
+        o1.frequency.setValueAtTime(isSoft ? 523.25 : 587.33, now);
+        o1.frequency.exponentialRampToValueAtTime(isSoft ? 659.25 : 783.99, now + 0.045);
+        g1.gain.setValueAtTime(0.072, now);
+        g1.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        o1.connect(g1);
+        g1.connect(audioCtx.destination);
+        o1.start(now);
+        o1.stop(now + 0.095);
+
+        // Note 2: sweet sparkle chime (A5)
+        const o2 = audioCtx.createOscillator();
+        const g2 = audioCtx.createGain();
+        o2.type = 'triangle';
+        o2.frequency.setValueAtTime(isSoft ? 783.99 : 880.0, now + 0.035);
+        g2.gain.setValueAtTime(0.001, now);
+        g2.gain.setValueAtTime(0.055, now + 0.035);
+        g2.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        o2.connect(g2);
+        g2.connect(audioCtx.destination);
+        o2.start(now + 0.035);
+        o2.stop(now + 0.15);
+      } catch (e) {}
+    }
+
+    function playBakeryDoorbell() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        // Soft, warm bakery door chime "Ding" (E5 pure sine)
+        const d1 = audioCtx.createOscillator();
+        const g1 = audioCtx.createGain();
+        d1.type = 'sine';
+        d1.frequency.setValueAtTime(659.25, now);
+        g1.gain.setValueAtTime(0.001, now);
+        g1.gain.linearRampToValueAtTime(0.075, now + 0.025);
+        g1.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+        d1.connect(g1);
+        g1.connect(audioCtx.destination);
+        d1.start(now);
+        d1.stop(now + 0.60);
+
+        // Soft, warm bakery door chime "Dong" (C5 pure sine)
+        const d2 = audioCtx.createOscillator();
+        const g2 = audioCtx.createGain();
+        d2.type = 'sine';
+        d2.frequency.setValueAtTime(523.25, now + 0.24);
+        g2.gain.setValueAtTime(0.001, now + 0.24);
+        g2.gain.linearRampToValueAtTime(0.068, now + 0.265);
+        g2.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+        d2.connect(g2);
+        g2.connect(audioCtx.destination);
+        d2.start(now + 0.24);
+        d2.stop(now + 0.98);
+      } catch (e) {}
+    }
+
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('button, a, article, summary, .evidence-img');
+      if (target && !target.classList.contains('no-tap-sound')) {
+        playCookieTap(target.tagName === 'A');
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProjectCards();
+      lucide.createIcons();
+      observeReveals();
+
+      // Start gentle lofi intro immediately on page open
+      ensureLofiRunning('intro');
+
+      const unlockLoginAudio = () => {
+        if (!scPlaying) {
+          ensureLofiRunning(hasEnteredPortfolio ? 'chorus' : 'intro', true);
+        }
+        if (audioCtx && audioCtx.state === 'running') {
+          ['pointerdown', 'touchstart', 'keydown', 'click', 'mousemove', 'wheel'].forEach(evt =>
+            document.removeEventListener(evt, unlockLoginAudio)
+          );
+        }
+      };
+      ['pointerdown', 'touchstart', 'keydown', 'click', 'mousemove', 'wheel'].forEach(evt =>
+        document.addEventListener(evt, unlockLoginAudio, { passive: true })
+      );
+    });
+
+    window.addEventListener('load', () => {
+      if (!scPlaying && (!audioCtx || audioCtx.state !== 'running')) {
+        ensureLofiRunning(hasEnteredPortfolio ? 'chorus' : 'intro');
+      }
+    });
+  </script>
+  <!-- Hidden SoundCloud Background Music Player (Velvet Chill Sounds - Still Bakery Vibes) -->
+  <iframe
+    id="sc-bgm-player"
+    title="Nhạc nền Velvet Chill Sounds - Still Bakery Vibes"
+    class="fixed -left-[9999px] -top-[9999px] w-1 h-1 opacity-0 pointer-events-none"
+    allow="autoplay"
+    src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fon.soundcloud.com%2F6fIFE5OoEWN6kli7iG&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false">
+  </iframe>
+  <script src="https://w.soundcloud.com/player/api.js"></script>
+  <script>
+    window.addEventListener('load', () => {
+      try {
+        const iframe = document.getElementById('sc-bgm-player');
+        if (iframe && window.SC && window.SC.Widget) {
+          scWidget = window.SC.Widget(iframe);
+          scWidget.bind(window.SC.Widget.Events.READY, () => {
+            scWidget.setVolume(15);
+            if (hasEnteredPortfolio && !bgmStarted) {
+              scWidget.play();
+              bgmStarted = true;
+            }
+          });
+          scWidget.bind(window.SC.Widget.Events.FINISH, () => {
+            scWidget.seekTo(0);
+            scWidget.setVolume(15);
+            scWidget.play();
+          });
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
